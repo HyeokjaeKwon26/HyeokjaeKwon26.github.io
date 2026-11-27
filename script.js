@@ -544,6 +544,7 @@ function executeCLICommand(cmd) {
           <div>• Reviewer, International Journal of Environmental Research and Public Health (IJERPH) [ORCID Verified]</div>
           <div>• Reviewer, International Wound Journal</div>
           <div>• Reviewer, Journal of Clinical Medicine (JCM) [ORCID Verified]</div>
+          <div>• Reviewer, Journal of Cosmetic Dermatology</div>
           <div>• Reviewer, Journal of Wound Management and Research (JWMR)</div>
           <div>• Reviewer, Nursing Open</div>
           <div>• Reviewer, Sinusitis [ORCID Verified]</div>
@@ -688,6 +689,7 @@ function executeCLICommand(cmd) {
         <div>• International Journal of Environmental Research and Public Health (IJERPH) [ORCID Verified]</div>
         <div>• International Wound Journal</div>
         <div>• Journal of Clinical Medicine (JCM) [ORCID Verified]</div>
+        <div>• Journal of Cosmetic Dermatology</div>
         <div>• Journal of Wound Management and Research (JWMR)</div>
         <div>• Nursing Open</div>
         <div>• Sinusitis [ORCID Verified]</div>
@@ -706,6 +708,7 @@ function executeCLICommand(cmd) {
         <div>• Reviewer, International Journal of Environmental Research and Public Health (IJERPH) [ORCID Verified]</div>
         <div>• Reviewer, International Wound Journal</div>
         <div>• Reviewer, Journal of Clinical Medicine (JCM) [ORCID Verified]</div>
+        <div>• Reviewer, Journal of Cosmetic Dermatology</div>
         <div>• Reviewer, Journal of Wound Management and Research (JWMR)</div>
         <div>• Reviewer, Nursing Open</div>
         <div>• Reviewer, Sinusitis [ORCID Verified]</div>
