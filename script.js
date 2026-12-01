@@ -1081,7 +1081,7 @@ function applyLanguage(lang) {
   // Update filter tabs
   const allTab = document.querySelector('.tab-btn[data-filter="all"]');
   if (allTab) {
-    const count = publications.length || 26;
+    const count = publications.length || 31;
     allTab.innerText = `${dict['tab_all']} (${count})`;
   }
 

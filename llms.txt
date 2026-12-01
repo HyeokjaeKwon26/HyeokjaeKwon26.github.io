@@ -1,0 +1,81 @@
+# Hyeokjae Kwon, M.D., Ph.D. (권혁재)
+
+> Assistant Professor, Department of Plastic & Reconstructive Surgery, College of Medicine, Chungnam National University (CNU) & Chungnam National University Hospital (CNUH), Daejeon, South Korea; Visiting Professor, Department of Radiology, Harvard Medical School (HMS) & Massachusetts General Hospital (MGH), Boston, MA, USA. Interdisciplinary physician-scientist combining Computer Science (B.S., KAIST) and Medicine (M.D., M.S., Ph.D., CNU).
+
+## Official Links & Academic Profiles
+- Website: https://hyeokjaekwon26.github.io/
+- Curriculum Vitae (HTML): https://hyeokjaekwon26.github.io/cv.html
+- Curriculum Vitae (PDF): https://hyeokjaekwon26.github.io/assets/Hyeokjae_Kwon_CV.pdf
+- ORCID: https://orcid.org/0000-0002-1418-3448
+- Google Scholar: https://scholar.google.com/citations?user=ouc34HsAAAAJ
+- LinkedIn: https://www.linkedin.com/in/hyeokjae-kwon-85701724/
+- GitHub: https://github.com/HyeokjaeKwon26
+- Office Contact: +82 42-280-7380 | Fax: +82 42-280-7384 | kwon.hyeokjae@cnuh.co.kr
+
+## Current Appointments & Education
+- **Assistant Professor** (Sep. 2026 – Present): Dept. of Plastic & Reconstructive Surgery, College of Medicine, Chungnam National University & Chungnam National University Hospital, Daejeon, South Korea
+- **Visiting Professor** (Mar. 2026 – Present): Dept. of Radiology, Harvard Medical School & Massachusetts General Hospital, Boston, MA, USA
+- **Previous Appointments**: Clinical Assistant Professor (2024–2026) & Clinical Fellow (2022–2024), CNUH; Army Medical Officer (2019–2022), ROK Army; Residency (2015–2019) & Internship (2014–2015), CNUH
+- **Education**: Ph.D. in Medicine (2023, Chungnam National University); M.D. / M.S. in Medicine (2014, Chungnam National University); B.S. in Computer Science (2010, KAIST)
+
+## Research Focus & Specializations
+- Medical AI & Computer Vision (AI-driven Eyeball Exposure Rate analysis, 3D Gaussian Splatting for surgical volumetry, trustworthy medical Vision-Language Models)
+- Digital Health & Preoperative VR (Virtual Reality preoperative patient education, mobile LiDAR wound measurement)
+- Clinical Surgical Innovation (Post-discharge surveillance of surgical site infections, chronic wound care, breast reconstruction outcomes, facial trauma & reconstructive microsurgery)
+
+## Research Grants, Honors & Certifications
+- **Principal Investigator (PI)** (2024.12 – 2027.11): Development and Performance Testing of an AI-based System for Post-discharge Surveillance of Surgical Site Infections (Biomedical Research Institute, CNUH)
+- **Awards**: Outstanding Reviewer Award — Archives of Plastic Surgery (Nov. 2026); Excellence Award for Medical Record Documentation, CNUH (Feb. 2024); Outstanding Reviewer Award — JWMR (Mar. 2023); Outstanding Research Award, CNU Graduate School (Aug. 2022); Brigadier General Commendation, ROK Army 7th Special Forces Brigade (Nov. 2019); 3rd Place, Plastic Surgery Resident Quiz Bowl (PRS Korea 2017)
+- **Certifications**: Board Certified Specialist in Plastic & Reconstructive Surgery (MOHW); Fellow of the Korean Wound Academy (FKWA); Certified Physician in Biomedical Informatics (CPBMI); Engineer Information Processing; Medical Doctor (M.D.) License
+
+## Peer-Reviewed Publications & Preprints (31)
+1. **[First / Corresponding Author]** Postoperative Abdominal Well-Being and Satisfaction After DIEP, SIEA, and TRAM Flap Breast Reconstruction — Kim J, Choi A, Ko HM, Kwon H. *Journal of Clinical Medicine. 2026; 15(22):9035*. https://doi.org/10.3390/jcm15229035
+2. **[Co-Author]** Contour-Preserving Reconstruction for Extensive Gluteal Burn Using a Muscle-Sparing Latissimus Dorsi Free Flap: A Case Report — Park J, Kwon H, Kim S, Song SH, Oh S-H, Ha Y. *Journal of Wound Management and Research. 2026; 22(3):203-208*. https://doi.org/10.22467/jwmr.2026.03804
+3. **[First / Corresponding Author]** Breast Reconstruction-Related Procedures in Korea Across the COVID-19 Pandemic: A Nationwide Interrupted Time-Series and Provider–Location Analysis, 2015–2024 — Kim J, Choi A, Ko HM, Kwon H. *Medicina. 2026; 62(11):2054*. https://doi.org/10.3390/medicina62112054
+4. **[First / Corresponding Author]** Self-Reported Health Literacy and Current Conventional Cigarette Smoking Among Korean Adults: A Cross-Sectional Analysis of the 2024 Korea National Health and Nutrition Examination Survey — Kim J, Kwon H. *Healthcare. 2026; 14(17):2866*. https://doi.org/10.3390/healthcare14172866
+5. **[Co-Author]** Dual-linking free-flap reconstruction for above-knee amputation stump coverage in an older patient: a case report — Jeong CH, Kim J, Kwon H, Kim S, Song SH, Oh S-H, Ha Y. *Archives of Hand and Microsurgery. 2026; 31(3):184-192*. https://doi.org/10.12790/ahm.25.0051
+6. **[Co-Author]** MedVIGIL: Evaluating Trustworthy Medical VLMs Under Broken Visual Evidence — Jiang H, Chen J, Kang M, Kwon H, Pan Y, Chen L, You W, Gong H, Yan R, Lv J, Zhao L, Ren H, Li Q, et al. *arXiv (Preprint). 2026; arXiv:2605.07919*. https://doi.org/10.48550/arXiv.2605.07919
+7. **[Co-Author]** Advancing nipple volume measurement using Gaussian splatting: Achieving comparable accuracy to current standards — Kim D, Oh SK, Heo J, Oh HS, You B, Kim M, Kwon H, Lee D, Oh S-H. *Journal of Plastic, Reconstructive & Aesthetic Surgery. 2026; 115:215-224*. https://doi.org/10.1016/j.bjps.2026.02.046
+8. **[First / Corresponding Author]** Iatrogenic lung overinflation resulting in pneumothorax and pneumoperitoneum during oxygen therapy post-general anesthesia: A case report — Kim J, Kim J-H, Kwon H. *Medicine. 2025; 104(29):e43410*. https://doi.org/10.1097/MD.0000000000043410
+9. **[First / Corresponding Author]** Outcomes of reconstructing lower lid defects using midface lifting and full-thickness skin grafts — Kwon H, Kim S, Oh S-H, Ha Y, Song SH. *Journal of Craniofacial Surgery. 2025; 36(7):e1102-e1106*. https://doi.org/10.1097/SCS.0000000000011579
+10. **[Co-Author]** AI-driven eyeball exposure rate (EER) analysis: A useful tool for assessing ptosis surgery effectiveness — Lee B, Xu L, Oh S-H, Ha Y, Kwon H, Lee KC, Kim SY, Seo CW, Kim S, Song SH. *PLOS ONE. 2025; 20(3):e0319577*. https://doi.org/10.1371/journal.pone.0319577
+11. **[Co-Author]** The Effect of a Collagen-Elastin Implantation on Infraorbital Hallowing in Lower Lid Surgery for Aging Patients — Kyoung H, Park J, Lee B, Kim J, Oh S-H, Kim S, Ha Y, Kwon H, Lee K, Song SH. *Journal of Craniofacial Surgery. 2025; 36(8):e1214-e1217*. https://doi.org/10.1097/scs.0000000000011387
+12. **[Co-Author]** Factors influencing the choice of a free-flap donor site in lower extremity reconstruction from an aesthetic perspective: a cross-sectional analysis of public sentiment from an internet-based questionnaire — Yang HJ, Kim J, Song B, Kwon H, Kim S, Song SH, Oh S-H, Ha Y. *Archives of Hand and Microsurgery. 2025; 30(4):258-266*. https://doi.org/10.12790/ahm.25.0032
+13. **[Co-Author]** Anterolateral thigh free flap using modified turbocharging method: a case report — Ha Y, Kim D, Kwon H, Kim S, Song SH, Oh S-H, Kim J-H, Yang HJ, Kyung H. *Frontiers in Surgery. 2024; 11*. https://doi.org/10.3389/fsurg.2024.1273843
+14. **[First / Corresponding Author]** Virtual reality for preoperative patient education: Satisfaction, usability, and impact on burnout from the perspective of new nurses — Kim J, Kim D, Oh S-H, Kwon H. *World Journal of Clinical Cases. 2024; 12(28):6204-6216*. https://doi.org/10.12998/wjcc.v12.i28.6204
+15. **[Co-Author]** The effect of botulinum toxin A on NADPH oxidase system and ischemia reperfusion injury — Kyung HW, Lee S, Kwon H, Kim S, Kim JH, Song SH, Oh S-H, Yang HJ, Ha Y. *Plastic and Reconstructive Surgery. 2024; 154(1):100e-111e*. https://doi.org/10.1097/PRS.0000000000010956
+16. **[First / Corresponding Author]** Non-surgical treatment of diabetic foot ulcers on the dorsum of the foot with polydeoxyribonucleotide (PDRN) injection: Two cases — Ha Y, Kim J-H, Kim J, Kwon H. *World Journal of Clinical Cases. 2024; 12(20):4446-4451*. https://doi.org/10.12998/wjcc.v12.i20.4446
+17. **[Co-Author]** Improved flap perfusion and hemostasis after postoperative embolization in free flap surgery: A case report — Kim J, Kwon H, Kim S, Song SH, Oh S-H, Ha Y. *Archives of Hand and Microsurgery. 2024; 29(2):127-131*. https://doi.org/10.12790/ahm.24.0005
+18. **[First / Corresponding Author]** Customized reconstruction of lower eyelid defects — Kwon H, Song B, Ha Y, Kim S, Oh S-H, Seo Y-J, Song SH. *Journal of Craniofacial Surgery. 2024; 35(1):233-236*. https://doi.org/10.1097/SCS.0000000000009807
+19. **[Co-Author]** Novel method to measure marginal reflex distance-1 (MRD-1) using based on deep learning method — Song B, Kwon H, Ha Y, Kim S, Oh S-H, Song SH. *2023 IEEE Conference on Artificial Intelligence (CAI). 2023; In press*. https://doi.org/10.1109/CAI54212.2023.00140
+20. **[Co-Author]** Introduction of deep learning-based infrared image analysis to marginal reflex distance-1 measurement method: Clinical validation study — Song B, Kwon H, Kim S, Ha Y, Oh S-H, Song S-H. *Journal of Clinical Medicine. 2023; 12(23):7466*. https://doi.org/10.3390/jcm12237466
+21. **[Co-Author]** Reconstruction of a medium-sized congenital melanocytic nevus defect using a thin thoracodorsal artery perforator free flap: A case report — Park Y, Kwon H, Kim S, Song SH, Oh S-H, Ha Y. *Archives of Aesthetic Plastic Surgery. 2023; 29(4):226-229*. https://doi.org/10.14730/aaps.2023.00941
+22. **[Co-Author]** Smartphone-based LiDAR application for easy and accurate wound size measurement — Song B, Kim J, Kwon H, Kim S, Oh S-H, Ha Y, Song S-H. *Journal of Clinical Medicine. 2023; 12(18):6042*. https://doi.org/10.3390/jcm12186042
+23. **[First / Corresponding Author]** Effects of preoperative education using virtual reality on preoperative anxiety and information desire: A randomized clinical trial — Kwon H, Lee J, Park YS, Oh S-H, Kim J. *Journal of Clinical Monitoring and Computing. 2023; 37(5):1401-1407*. https://doi.org/10.1007/s10877-023-00988-5
+24. **[First / Corresponding Author]** Efficacy and safety of stromal vascular fraction on scar revision surgery: A prospective study — Kwon H, Lee S, Kim J, Song SH. *Journal of Dermatological Treatment. 2023; 34(1)*. https://doi.org/10.1080/09546634.2023.2171260
+25. **[First / Corresponding Author]** Reconstruction of complex knee wounds with a distally based gracilis flap and gastrocnemius myocutaneous flap: A case report — Kwon H, Lee S, Kim S, Song SH, Oh S-H, Kim J-H, Kyung H, Yang HJ, Ha Y. *Frontiers in Surgery. 2023; 10*. https://doi.org/10.3389/fsurg.2023.1109936
+26. **[First / Corresponding Author]** Aesthetic removal of foreign body granulomas of forehead via pretrichial approach — Kwon H, Ko G, Choi J, Ha Y, Kim S, Kim J-H, Oh S-H, Song SH. *Journal of Craniofacial Surgery. 2022; 33(5):1591-1595*. https://doi.org/10.1097/SCS.0000000000008530
+27. **[Co-Author]** Minimally invasive removal of facial foreign body granulomas — Choi J, Ko G, Kwon H, Ha Y, Kim S, Kyung H, Oh S-H, Song SH. *Archives of Aesthetic Plastic Surgery. 2022; 28(1):24-30*. https://doi.org/10.14730/aaps.2021.00346
+28. **[Co-Author]** Open reduction of zygoma fractures with the extended transconjunctival approach and T-bar screw reduction — Song SH, Kwon H, Oh S-H, Kim S-J, Park J, Kim SI. *Archives of Plastic Surgery. 2018; 45(04):325-332*. https://doi.org/10.5999/aps.2018.00311
+29. **[Co-Author]** Bilateral interdigitated pacman flap for round and oval facial defects — Oh S-H, Kwon H, Kim SJ, Kyung H, Seo YJ, Lew DH, Song SH. *Journal of Cranio-Maxillofacial Surgery. 2018; 46(6):1032-1036*. https://doi.org/10.1016/j.jcms.2018.04.012
+30. **[Co-Author]** Reconstruction using local flaps for penoscrotal defects after ablation of skin lesions — Kyung H, Kwon H, Song S-H, Oh S-H. *Journal of Wound Management and Research. 2018; 14(1):37-43*. https://doi.org/10.22467/jwmr.2017.00220
+31. **[Co-Author]** A new method for stabilizing the columellar strut used in rhinoplasty: The trans-septal columellar stabilizing suture — Jeong JY, Kwon H, Piao Y, Oh S-H. *Journal of Oral and Maxillofacial Surgery. 2018; 76(1):165-168*. https://doi.org/10.1016/j.joms.2017.07.145
+
+## Editorial & Peer Reviewer Activities (11 Journals)
+Ad-hoc Peer Reviewer for:
+- [Archives of Plastic Surgery (APS)](https://www.thieme-connect.com/products/ejournals/journal/10.1055/s-00051611)
+- [BioMedInformatics](https://www.mdpi.com/journal/biomedinformatics)
+- [Current Oncology](https://www.mdpi.com/journal/curroncol)
+- [Healthcare](https://www.mdpi.com/journal/healthcare)
+- [International Journal of Environmental Research and Public Health (IJERPH)](https://www.mdpi.com/journal/ijerph)
+- [International Wound Journal](https://onlinelibrary.wiley.com/journal/1742481x)
+- [Journal of Clinical Medicine (JCM)](https://www.mdpi.com/journal/jcm)
+- [Journal of Cosmetic Dermatology](https://onlinelibrary.wiley.com/journal/14732165)
+- [Journal of Wound Management and Research (JWMR)](https://www.jwmr.org/)
+- [Nursing Open](https://onlinelibrary.wiley.com/journal/20541058)
+- [Sinusitis](https://www.mdpi.com/journal/sinusitis)
+
+## Open Source Projects
+- [SolarLess Navi](https://github.com/HyeokjaeKwon26/Solarless-Navi) (Android App, v1.3.37): Solar-aware smart navigation with MapLibre GL, 2.5D OSM/DEM terrain occlusion, and NREL SPA solar positioning
+- [My Travel Diary](https://github.com/HyeokjaeKwon26/My-Travel-Diary) (Android App, v2.1.0): Offline privacy-first travel story video reconstructor for Android (Kotlin / Jetpack Compose)
+- [My Travel Diary 3D](https://github.com/HyeokjaeKwon26/My-Travel-Diary-3D) (Android App, v2.1.0): Offline 3D globe & DEM terrain travel reconstructor using OpenGL ES 2.0

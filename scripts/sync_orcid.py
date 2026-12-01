@@ -21,6 +21,7 @@ REVIEWERS_FILE = os.path.join(BASE_DIR, "reviewers.json")
 INDEX_HTML_FILE = os.path.join(BASE_DIR, "index.html")
 CV_HTML_FILE = os.path.join(BASE_DIR, "cv.html")
 SCRIPT_JS_FILE = os.path.join(BASE_DIR, "script.js")
+LLMS_TXT_FILE = os.path.join(BASE_DIR, "llms.txt")
 PDF_FILE = os.path.join(BASE_DIR, "assets", "Hyeokjae_Kwon_CV.pdf")
 
 JOURNAL_MAP = {
@@ -536,14 +537,20 @@ def fetch_all_orcid_peer_reviews():
         
     return reviews
 
+def _sort_pubs_desc(pubs):
+    return sorted(pubs, key=lambda p: int(p.get('year', 0)) if str(p.get('year', '')).isdigit() else 9999, reverse=True)
+
+def _bold_kwon_authors(authors):
+    return re.sub(r'\b(Kwon\s+H\b|Hyeokjae\s+Kwon\b|Kwon,\s*Hyeokjae\b)', r'<strong>\1</strong>', authors)
+
 def update_cv_html_publications(pubs):
     if not os.path.exists(CV_HTML_FILE):
         return
-    sorted_pubs = sorted(pubs, key=lambda p: int(p.get('year', 0)) if str(p.get('year', '')).isdigit() else 9999, reverse=True)
+    sorted_pubs = _sort_pubs_desc(pubs)
     pub_items = []
     for idx, p in enumerate(sorted_pubs):
-        authors = p.get('authors', '')
-        authors_bold = re.sub(r'\b(Kwon\s+H\b|Hyeokjae\s+Kwon\b|Kwon,\s*Hyeokjae\b)', r'<strong>\1</strong>', authors)
+        authors = p.get('authors', '').rstrip('.')
+        authors_bold = _bold_kwon_authors(authors)
         title = p.get('title', '').strip()
         if not title.endswith('.'):
             title += '.'
@@ -586,6 +593,142 @@ def update_cv_html_publications(pubs):
     with open(CV_HTML_FILE, 'w', encoding='utf-8') as f:
         f.write(new_content)
     print("Successfully updated cv.html publications list.")
+
+def update_index_html_publications(pubs):
+    """Pre-render static publications HTML in index.html for SEO/GEO crawlers."""
+    if not os.path.exists(INDEX_HTML_FILE):
+        return
+    sorted_pubs = _sort_pubs_desc(pubs)
+    chunks = []
+    current_year_group = ""
+    for idx, p in enumerate(sorted_pubs):
+        year = (p.get('year') or 'Recent').strip()
+        if year != current_year_group:
+            current_year_group = year
+            chunks.append(f'        <h3 class="year-heading">{html.escape(current_year_group)}</h3>')
+        is_primary = p.get('category') == 'primary'
+        role_text = 'First / Corresponding Author' if is_primary else 'Co-Author'
+        badge_cls = 'badge-primary' if is_primary else 'badge-coauthor'
+        authors_bold = _bold_kwon_authors(p.get('authors', ''))
+        title = p.get('title', '').strip()
+        journal = p.get('journal', '').strip()
+        volume = p.get('volume', '').strip()
+        doi = p.get('doi', '').strip()
+        url = f'https://doi.org/{doi}' if doi else p.get('url', '')
+        meta_tail = f"{year}; {volume}." if volume else f"{year}."
+        chunks.append(
+            f'''        <div class="pub-item">
+          <div class="pub-header-row">
+            <div class="pub-number">[{idx + 1}]</div>
+            <span class="pub-role-badge {badge_cls}">{role_text}</span>
+          </div>
+          <div class="pub-title-text">{title}</div>
+          <div class="pub-authors-text">{authors_bold}</div>
+          <div class="pub-meta-text">
+            <strong>{journal}</strong>. {meta_tail}
+          </div>
+          <div class="pub-links">
+            <a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener noreferrer" class="pub-link-btn">[DOI / Publisher Link]</a>
+          </div>
+        </div>'''
+        )
+
+    inner_html = "\n" + "\n".join(chunks) + "\n        "
+    with open(INDEX_HTML_FILE, 'r', encoding='utf-8') as f:
+        idx_content = f.read()
+
+    pattern = r'(<!-- PUB_LIST_START -->)(.*?)(<!-- PUB_LIST_END -->)'
+    new_idx = re.sub(pattern, lambda m: m.group(1) + inner_html + m.group(3), idx_content, flags=re.DOTALL)
+    new_idx = re.sub(
+        r'(<button class="tab-btn active" data-filter="all">)All \(\d+\)(</button>)',
+        rf'\g<1>All ({len(sorted_pubs)})\g<2>',
+        new_idx
+    )
+    with open(INDEX_HTML_FILE, 'w', encoding='utf-8') as f:
+        f.write(new_idx)
+    print(f"Successfully pre-rendered {len(sorted_pubs)} publications in index.html.")
+
+def update_llms_txt(pubs=None, reviewers=None):
+    """Generate clean Markdown llms.txt summary for AI Search / GEO crawlers."""
+    if pubs is None and os.path.exists(PUBLICATIONS_FILE):
+        with open(PUBLICATIONS_FILE, 'r', encoding='utf-8') as f:
+            pubs = json.load(f)
+    if reviewers is None and os.path.exists(REVIEWERS_FILE):
+        with open(REVIEWERS_FILE, 'r', encoding='utf-8') as f:
+            reviewers = json.load(f)
+    pubs = pubs or []
+    reviewers = reviewers or []
+
+    sorted_pubs = _sort_pubs_desc(pubs)
+    sorted_revs = sorted(reviewers, key=lambda r: r.get('journal', '').lower())
+
+    pub_lines = []
+    for idx, p in enumerate(sorted_pubs, 1):
+        role = "First / Corresponding Author" if p.get('category') == 'primary' else "Co-Author"
+        title = html.unescape(p.get('title', '').strip())
+        authors = p.get('authors', '').strip().rstrip('.')
+        journal = html.unescape(p.get('journal', '').strip())
+        year = p.get('year', '').strip()
+        vol = p.get('volume', '').strip()
+        doi = p.get('doi', '').strip()
+        url = f"https://doi.org/{doi}" if doi else p.get('url', '').strip()
+        cite_meta = f"{journal}. {year}" + (f"; {vol}" if vol else "")
+        pub_lines.append(f"{idx}. **[{role}]** {title} — {authors}. *{cite_meta}*. {url}")
+
+    rev_lines = []
+    for r in sorted_revs:
+        j_title = html.unescape(r.get('journal', '').strip())
+        j_url = r.get('url', '').strip()
+        if j_url:
+            rev_lines.append(f"- [{j_title}]({j_url})")
+        else:
+            rev_lines.append(f"- {j_title}")
+
+    content = f"""# Hyeokjae Kwon, M.D., Ph.D. (권혁재)
+
+> Assistant Professor, Department of Plastic & Reconstructive Surgery, College of Medicine, Chungnam National University (CNU) & Chungnam National University Hospital (CNUH), Daejeon, South Korea; Visiting Professor, Department of Radiology, Harvard Medical School (HMS) & Massachusetts General Hospital (MGH), Boston, MA, USA. Interdisciplinary physician-scientist combining Computer Science (B.S., KAIST) and Medicine (M.D., M.S., Ph.D., CNU).
+
+## Official Links & Academic Profiles
+- Website: https://hyeokjaekwon26.github.io/
+- Curriculum Vitae (HTML): https://hyeokjaekwon26.github.io/cv.html
+- Curriculum Vitae (PDF): https://hyeokjaekwon26.github.io/assets/Hyeokjae_Kwon_CV.pdf
+- ORCID: https://orcid.org/0000-0002-1418-3448
+- Google Scholar: https://scholar.google.com/citations?user=ouc34HsAAAAJ
+- LinkedIn: https://www.linkedin.com/in/hyeokjae-kwon-85701724/
+- GitHub: https://github.com/HyeokjaeKwon26
+- Office Contact: +82 42-280-7380 | Fax: +82 42-280-7384 | kwon.hyeokjae@cnuh.co.kr
+
+## Current Appointments & Education
+- **Assistant Professor** (Sep. 2026 – Present): Dept. of Plastic & Reconstructive Surgery, College of Medicine, Chungnam National University & Chungnam National University Hospital, Daejeon, South Korea
+- **Visiting Professor** (Mar. 2026 – Present): Dept. of Radiology, Harvard Medical School & Massachusetts General Hospital, Boston, MA, USA
+- **Previous Appointments**: Clinical Assistant Professor (2024–2026) & Clinical Fellow (2022–2024), CNUH; Army Medical Officer (2019–2022), ROK Army; Residency (2015–2019) & Internship (2014–2015), CNUH
+- **Education**: Ph.D. in Medicine (2023, Chungnam National University); M.D. / M.S. in Medicine (2014, Chungnam National University); B.S. in Computer Science (2010, KAIST)
+
+## Research Focus & Specializations
+- Medical AI & Computer Vision (AI-driven Eyeball Exposure Rate analysis, 3D Gaussian Splatting for surgical volumetry, trustworthy medical Vision-Language Models)
+- Digital Health & Preoperative VR (Virtual Reality preoperative patient education, mobile LiDAR wound measurement)
+- Clinical Surgical Innovation (Post-discharge surveillance of surgical site infections, chronic wound care, breast reconstruction outcomes, facial trauma & reconstructive microsurgery)
+
+## Research Grants, Honors & Certifications
+- **Principal Investigator (PI)** (2024.12 – 2027.11): Development and Performance Testing of an AI-based System for Post-discharge Surveillance of Surgical Site Infections (Biomedical Research Institute, CNUH)
+- **Awards**: Outstanding Reviewer Award — Archives of Plastic Surgery (Nov. 2026); Excellence Award for Medical Record Documentation, CNUH (Feb. 2024); Outstanding Reviewer Award — JWMR (Mar. 2023); Outstanding Research Award, CNU Graduate School (Aug. 2022); Brigadier General Commendation, ROK Army 7th Special Forces Brigade (Nov. 2019); 3rd Place, Plastic Surgery Resident Quiz Bowl (PRS Korea 2017)
+- **Certifications**: Board Certified Specialist in Plastic & Reconstructive Surgery (MOHW); Fellow of the Korean Wound Academy (FKWA); Certified Physician in Biomedical Informatics (CPBMI); Engineer Information Processing; Medical Doctor (M.D.) License
+
+## Peer-Reviewed Publications & Preprints ({len(sorted_pubs)})
+{chr(10).join(pub_lines)}
+
+## Editorial & Peer Reviewer Activities ({len(sorted_revs)} Journals)
+Ad-hoc Peer Reviewer for:
+{chr(10).join(rev_lines)}
+
+## Open Source Projects
+- [SolarLess Navi](https://github.com/HyeokjaeKwon26/Solarless-Navi) (Android App, v1.3.37): Solar-aware smart navigation with MapLibre GL, 2.5D OSM/DEM terrain occlusion, and NREL SPA solar positioning
+- [My Travel Diary](https://github.com/HyeokjaeKwon26/My-Travel-Diary) (Android App, v2.1.0): Offline privacy-first travel story video reconstructor for Android (Kotlin / Jetpack Compose)
+- [My Travel Diary 3D](https://github.com/HyeokjaeKwon26/My-Travel-Diary-3D) (Android App, v2.1.0): Offline 3D globe & DEM terrain travel reconstructor using OpenGL ES 2.0
+"""
+    with open(LLMS_TXT_FILE, 'w', encoding='utf-8') as f:
+        f.write(content)
+    print(f"Successfully updated llms.txt ({len(sorted_pubs)} pubs, {len(sorted_revs)} journals).")
 
 def update_reviewers_in_html(reviewers):
     sorted_reviewers = sorted(reviewers, key=lambda r: r.get('journal', '').lower())
@@ -678,6 +821,8 @@ def update_reviewers_in_html(reviewers):
         with open(SCRIPT_JS_FILE, 'w', encoding='utf-8') as f:
             f.write(js_content)
         print("Successfully updated script.js CLI reviewer lists.")
+
+    update_llms_txt(reviewers=sorted_reviewers)
 
 def recompile_cv_pdf():
     cv_url = f"file:///{os.path.abspath(CV_HTML_FILE).replace(os.sep, '/')}"
@@ -802,6 +947,8 @@ def sync_publications():
         
     print(f"Successfully updated publication database. Total: {len(combined)} publications.")
     update_cv_html_publications(combined)
+    update_index_html_publications(combined)
+    update_llms_txt(pubs=combined)
     return has_changes
 
 def sync_peer_reviews():

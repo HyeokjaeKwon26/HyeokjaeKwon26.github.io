@@ -1,4 +1,30 @@
 User-agent: *
 Allow: /
 
+# AI Search & Generative Engine Crawlers (Explicitly Permitted)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://hyeokjaekwon26.github.io/sitemap.xml
+# GEO AI Summary: https://hyeokjaekwon26.github.io/llms.txt
