@@ -3,7 +3,8 @@
 > Assistant Professor, Department of Plastic & Reconstructive Surgery, College of Medicine, Chungnam National University (CNU) & Chungnam National University Hospital (CNUH), Daejeon, South Korea; Visiting Professor, Department of Radiology, Harvard Medical School (HMS) & Massachusetts General Hospital (MGH), Boston, MA, USA. Interdisciplinary physician-scientist combining Computer Science (B.S., KAIST) and Medicine (M.D., M.S., Ph.D., CNU).
 
 ## Official Links & Academic Profiles
-- Website: https://hyeokjaekwon26.github.io/
+- Website (EN / Auto): https://hyeokjaekwon26.github.io/
+- Website (Korean / 한국어): https://hyeokjaekwon26.github.io/ko.html
 - Curriculum Vitae (HTML): https://hyeokjaekwon26.github.io/cv.html
 - Curriculum Vitae (PDF): https://hyeokjaekwon26.github.io/assets/Hyeokjae_Kwon_CV.pdf
 - ORCID: https://orcid.org/0000-0002-1418-3448
@@ -11,6 +12,15 @@
 - LinkedIn: https://www.linkedin.com/in/hyeokjae-kwon-85701724/
 - GitHub: https://github.com/HyeokjaeKwon26
 - Office Contact: +82 42-280-7380 | Fax: +82 42-280-7384 | kwon.hyeokjae@cnuh.co.kr
+
+## 한국어 요약 (Korean Summary)
+- **이름/직함**: 권혁재 (Hyeokjae Kwon, M.D., Ph.D.), 성형외과 전문의 & 컴퓨터 과학자
+- **현직**: 충남대학교 의과대학 (CNU) 성형외과학교실 조교수 & 충남대학교병원 (CNUH) | 미국 하버드 의과대학 (HMS) & 매사추세츠 종합병원 (MGH) 영상의학과 방문교수
+- **학력**: KAIST 전산학 학사 (2010), 충남대학교 의무석사 (2014), 충남대학교 의학박사 (성형외과학 전공, 2023)
+- **주요 연구 분야**: 의료 인공지능(AI) 및 컴퓨터 비전 (안구 노출 비율 EER 분석, 3D Gaussian Splatting 수술 계측, 의료 VLM 신뢰성 평가 MedVIGIL), 가상현실(VR) 수술 전 환자 교육, 만성 상처 치료, 수술 부위 감염(SSI) 퇴원 후 감시 시스템, 유방재건 및 안면외상 재건
+- **주요 수상/자격**: 대한성형외과학회 Archives of Plastic Surgery 우수 심사위원상 (2026), 충남대학교병원 의무기록 작성 우수자상 (2024), 대한창상학회(JWMR) 우수 심사위원상 (2023), 전국 성형외과 전공의 골든벨 3위 (PRS Korea 2017), 대한창상학회 창상전문가(FKWA), 정보의학인증의(CPBMI), 정보처리기사
+- **학술 실적**: 국제·국내 학술지 논문 및 프리프린트 31편, 국제·국내 학술지 11종 동료 심사위원(Peer Reviewer) 활동
+- **한국어 공식 페이지**: https://hyeokjaekwon26.github.io/ko.html
 
 ## Current Appointments & Education
 - **Assistant Professor** (Sep. 2026 – Present): Dept. of Plastic & Reconstructive Surgery, College of Medicine, Chungnam National University & Chungnam National University Hospital, Daejeon, South Korea

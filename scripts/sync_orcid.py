@@ -7,6 +7,7 @@ import sys
 import shutil
 import subprocess
 import html
+from html.parser import HTMLParser
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -19,6 +20,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLICATIONS_FILE = os.path.join(BASE_DIR, "publications.json")
 REVIEWERS_FILE = os.path.join(BASE_DIR, "reviewers.json")
 INDEX_HTML_FILE = os.path.join(BASE_DIR, "index.html")
+KO_HTML_FILE = os.path.join(BASE_DIR, "ko.html")
 CV_HTML_FILE = os.path.join(BASE_DIR, "cv.html")
 SCRIPT_JS_FILE = os.path.join(BASE_DIR, "script.js")
 LLMS_TXT_FILE = os.path.join(BASE_DIR, "llms.txt")
@@ -647,6 +649,142 @@ def update_index_html_publications(pubs):
     with open(INDEX_HTML_FILE, 'w', encoding='utf-8') as f:
         f.write(new_idx)
     print(f"Successfully pre-rendered {len(sorted_pubs)} publications in index.html.")
+    generate_ko_html(idx_html=new_idx, pub_count=len(sorted_pubs))
+
+def _parse_kr_translations():
+    """Extract TRANSLATIONS.kr key/value dictionary cleanly from script.js."""
+    if not os.path.exists(SCRIPT_JS_FILE):
+        return {}
+    with open(SCRIPT_JS_FILE, 'r', encoding='utf-8') as f:
+        js_src = f.read()
+    m = re.search(r'\bkr\s*:\s*\{(.*?)\n\s*\}\s*\n\};', js_src, re.DOTALL)
+    if not m:
+        return {}
+    kr_dict = {}
+    for line in m.group(1).splitlines():
+        km = re.match(r'^\s*([A-Za-z0-9_]+)\s*:\s*"((?:[^"\\]|\\.)*)"\s*,?\s*$', line)
+        if km:
+            kr_dict[km.group(1)] = km.group(2).replace('\\"', '"').replace('\\\\', '\\')
+    return kr_dict
+
+def _replace_data_i18n(src_html, trans_dict):
+    """Replace innerHTML of all non-nested [data-i18n] elements using exact offsets."""
+    VOID_TAGS = {'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
+    lines = src_html.splitlines(True)
+    line_starts = [0]
+    for ln in lines[:-1]:
+        line_starts.append(line_starts[-1] + len(ln))
+
+    def to_offset(pos):
+        return line_starts[pos[0] - 1] + pos[1]
+
+    replacements = []
+
+    class I18nSpanFinder(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=False)
+            self.stack = []
+        def handle_starttag(self, tag, attrs):
+            t = tag.lower()
+            if t in VOID_TAGS:
+                return
+            ad = dict(attrs)
+            key = ad.get('data-i18n')
+            start_off = to_offset(self.getpos())
+            gt_off = src_html.find('>', start_off)
+            inner_start = gt_off + 1 if gt_off != -1 else start_off
+            self.stack.append((t, key, inner_start))
+        def handle_endtag(self, tag):
+            t = tag.lower()
+            end_off = to_offset(self.getpos())
+            for i in range(len(self.stack) - 1, -1, -1):
+                if self.stack[i][0] == t:
+                    _, key, inner_start = self.stack[i]
+                    del self.stack[i:]
+                    if key and key in trans_dict and inner_start <= end_off:
+                        replacements.append((inner_start, end_off, trans_dict[key]))
+                    break
+
+    I18nSpanFinder().feed(src_html)
+    out = src_html
+    for s, e, val in sorted(replacements, key=lambda x: x[0], reverse=True):
+        out = out[:s] + val + out[e:]
+    return out
+
+def generate_ko_html(idx_html=None, pub_count=None, rev_count=None):
+    """Build static Korean mirror (ko.html) from index.html + TRANSLATIONS.kr for KR SEO/GEO."""
+    if idx_html is None:
+        if not os.path.exists(INDEX_HTML_FILE):
+            return
+        with open(INDEX_HTML_FILE, 'r', encoding='utf-8') as f:
+            idx_html = f.read()
+    kr_dict = _parse_kr_translations()
+    if not kr_dict:
+        return
+
+    if pub_count is None and os.path.exists(PUBLICATIONS_FILE):
+        with open(PUBLICATIONS_FILE, 'r', encoding='utf-8') as f:
+            pub_count = len(json.load(f))
+    if rev_count is None and os.path.exists(REVIEWERS_FILE):
+        with open(REVIEWERS_FILE, 'r', encoding='utf-8') as f:
+            rev_count = len(json.load(f))
+    pub_count = pub_count or 31
+    rev_count = rev_count or 11
+
+    ko_html = _replace_data_i18n(idx_html, kr_dict)
+
+    kr_title = html.escape(kr_dict.get('page_title', '권혁재 (Hyeokjae Kwon, M.D., Ph.D.)'))
+    kr_desc = (
+        "권혁재 (Hyeokjae Kwon, M.D., Ph.D.) 교수 공식 학술 홈페이지. "
+        "충남대학교 의과대학(CNU) 성형외과학교실 조교수 & 충남대학교병원(CNUH), "
+        "미국 하버드 의과대학(HMS) & 매사추세츠 종합병원(MGH) 방문교수. "
+        "의료 AI, 3D Gaussian Splatting, 가상현실(VR) 수술 전 교육, 만성 상처 치료 및 수술부위감염(SSI) 예방 연구."
+    )
+
+    ko_html = ko_html.replace('<html lang="en" data-theme="light">', '<html lang="ko" data-theme="light">', 1)
+    ko_html = re.sub(r'<title>.*?</title>', f'<title>{kr_title}</title>', ko_html, count=1, flags=re.DOTALL)
+    ko_html = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{kr_desc}">', ko_html, count=1)
+    ko_html = ko_html.replace('<link rel="canonical" href="https://hyeokjaekwon26.github.io/">', '<link rel="canonical" href="https://hyeokjaekwon26.github.io/ko.html">', 1)
+    ko_html = ko_html.replace('<meta property="og:locale" content="en_US">', '<meta property="og:locale" content="ko_KR">', 1)
+    ko_html = ko_html.replace('<meta property="og:locale:alternate" content="ko_KR">', '<meta property="og:locale:alternate" content="en_US">', 1)
+    ko_html = ko_html.replace('<meta property="og:url" content="https://hyeokjaekwon26.github.io/">', '<meta property="og:url" content="https://hyeokjaekwon26.github.io/ko.html">', 1)
+    ko_html = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{kr_title}">', ko_html, count=1)
+    ko_html = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{kr_desc}">', ko_html, count=1)
+    ko_html = re.sub(r'<meta name="twitter:title" content="[^"]*">', f'<meta name="twitter:title" content="{kr_title}">', ko_html, count=1)
+    ko_html = re.sub(r'<meta name="twitter:description" content="[^"]*">', f'<meta name="twitter:description" content="{kr_desc}">', ko_html, count=1)
+
+    # Localize ProfilePage & Person metadata inside JSON-LD for ko.html
+    ko_html = ko_html.replace('"@id": "https://hyeokjaekwon26.github.io/#webpage",\n        "url": "https://hyeokjaekwon26.github.io/",', '"@id": "https://hyeokjaekwon26.github.io/ko.html#webpage",\n        "url": "https://hyeokjaekwon26.github.io/ko.html",', 1)
+    ko_html = ko_html.replace('"inLanguage": ["en", "ko"]', '"inLanguage": "ko"', 1)
+    ko_html = ko_html.replace('"@id": "https://hyeokjaekwon26.github.io/#webpage"\n        }', '"@id": "https://hyeokjaekwon26.github.io/ko.html#webpage"\n        }', 1)
+
+    # Localize navbar language switcher, tabs, search placeholder, reviewer count pill, and pre-rendered pub badges
+    ko_html = ko_html.replace(
+        '<span id="lang-text"><img src="assets/flag_kr.svg" alt="KR" style="width:18px; height:12px; vertical-align:-1px; margin-right:5px; border-radius:2px; box-shadow:0 0 1px rgba(0,0,0,0.4); object-fit:cover;"> KR</span>',
+        '<span id="lang-text"><img src="assets/flag_us.svg" alt="US" style="width:18px; height:12px; vertical-align:-1px; margin-right:5px; border-radius:2px; box-shadow:0 0 1px rgba(0,0,0,0.4); object-fit:cover;"> EN</span>',
+        1
+    )
+    ko_html = re.sub(
+        r'(<button class="tab-btn active" data-filter="all">)All \(\d+\)(</button>)',
+        rf'\g<1>전체 ({pub_count})\g<2>',
+        ko_html
+    )
+    ko_html = ko_html.replace(
+        'placeholder="Search publications..."',
+        f'placeholder="{html.escape(kr_dict.get("search_placeholder", "논문 검색 (제목, 저자, 저널명)..."), quote=True)}"',
+        1
+    )
+    ko_html = re.sub(
+        r'(<span class="reviewer-count-pill" id="reviewer-count-pill">).*?(</span>)',
+        rf'\g<1>{rev_count}개 학술지\g<2>',
+        ko_html
+    )
+    ko_html = ko_html.replace('<span class="pub-role-badge badge-primary">First / Corresponding Author</span>', '<span class="pub-role-badge badge-primary">주저자 (1저자·교신)</span>')
+    ko_html = ko_html.replace('<span class="pub-role-badge badge-coauthor">Co-Author</span>', '<span class="pub-role-badge badge-coauthor">공저자</span>')
+
+    with open(KO_HTML_FILE, 'w', encoding='utf-8') as f:
+        f.write(ko_html)
+    print("Successfully generated Korean static page ko.html.")
 
 def update_llms_txt(pubs=None, reviewers=None):
     """Generate clean Markdown llms.txt summary for AI Search / GEO crawlers."""
@@ -689,7 +827,8 @@ def update_llms_txt(pubs=None, reviewers=None):
 > Assistant Professor, Department of Plastic & Reconstructive Surgery, College of Medicine, Chungnam National University (CNU) & Chungnam National University Hospital (CNUH), Daejeon, South Korea; Visiting Professor, Department of Radiology, Harvard Medical School (HMS) & Massachusetts General Hospital (MGH), Boston, MA, USA. Interdisciplinary physician-scientist combining Computer Science (B.S., KAIST) and Medicine (M.D., M.S., Ph.D., CNU).
 
 ## Official Links & Academic Profiles
-- Website: https://hyeokjaekwon26.github.io/
+- Website (EN / Auto): https://hyeokjaekwon26.github.io/
+- Website (Korean / 한국어): https://hyeokjaekwon26.github.io/ko.html
 - Curriculum Vitae (HTML): https://hyeokjaekwon26.github.io/cv.html
 - Curriculum Vitae (PDF): https://hyeokjaekwon26.github.io/assets/Hyeokjae_Kwon_CV.pdf
 - ORCID: https://orcid.org/0000-0002-1418-3448
@@ -697,6 +836,15 @@ def update_llms_txt(pubs=None, reviewers=None):
 - LinkedIn: https://www.linkedin.com/in/hyeokjae-kwon-85701724/
 - GitHub: https://github.com/HyeokjaeKwon26
 - Office Contact: +82 42-280-7380 | Fax: +82 42-280-7384 | kwon.hyeokjae@cnuh.co.kr
+
+## 한국어 요약 (Korean Summary)
+- **이름/직함**: 권혁재 (Hyeokjae Kwon, M.D., Ph.D.), 성형외과 전문의 & 컴퓨터 과학자
+- **현직**: 충남대학교 의과대학 (CNU) 성형외과학교실 조교수 & 충남대학교병원 (CNUH) | 미국 하버드 의과대학 (HMS) & 매사추세츠 종합병원 (MGH) 영상의학과 방문교수
+- **학력**: KAIST 전산학 학사 (2010), 충남대학교 의무석사 (2014), 충남대학교 의학박사 (성형외과학 전공, 2023)
+- **주요 연구 분야**: 의료 인공지능(AI) 및 컴퓨터 비전 (안구 노출 비율 EER 분석, 3D Gaussian Splatting 수술 계측, 의료 VLM 신뢰성 평가 MedVIGIL), 가상현실(VR) 수술 전 환자 교육, 만성 상처 치료, 수술 부위 감염(SSI) 퇴원 후 감시 시스템, 유방재건 및 안면외상 재건
+- **주요 수상/자격**: 대한성형외과학회 Archives of Plastic Surgery 우수 심사위원상 (2026), 충남대학교병원 의무기록 작성 우수자상 (2024), 대한창상학회(JWMR) 우수 심사위원상 (2023), 전국 성형외과 전공의 골든벨 3위 (PRS Korea 2017), 대한창상학회 창상전문가(FKWA), 정보의학인증의(CPBMI), 정보처리기사
+- **학술 실적**: 국제·국내 학술지 논문 및 프리프린트 {len(sorted_pubs)}편, 국제·국내 학술지 {len(sorted_revs)}종 동료 심사위원(Peer Reviewer) 활동
+- **한국어 공식 페이지**: https://hyeokjaekwon26.github.io/ko.html
 
 ## Current Appointments & Education
 - **Assistant Professor** (Sep. 2026 – Present): Dept. of Plastic & Reconstructive Surgery, College of Medicine, Chungnam National University & Chungnam National University Hospital, Daejeon, South Korea
@@ -823,6 +971,7 @@ def update_reviewers_in_html(reviewers):
         print("Successfully updated script.js CLI reviewer lists.")
 
     update_llms_txt(reviewers=sorted_reviewers)
+    generate_ko_html(rev_count=len(sorted_reviewers))
 
 def recompile_cv_pdf():
     cv_url = f"file:///{os.path.abspath(CV_HTML_FILE).replace(os.sep, '/')}"

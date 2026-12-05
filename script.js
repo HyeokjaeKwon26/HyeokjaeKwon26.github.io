@@ -1014,6 +1014,7 @@ function cacheDOMElements() {
 }
 
 function initLanguage() {
+  const isKoPage = window.location.pathname.endsWith('/ko.html') || window.location.pathname.endsWith('ko.html');
   // 1. URL Query Parameter Priority (?lang=kr or ?lang=en)
   const urlParams = new URLSearchParams(window.location.search);
   const langParam = urlParams.get('lang');
@@ -1021,6 +1022,9 @@ function initLanguage() {
   if (langParam && (langParam === 'kr' || langParam === 'en')) {
     currentLang = langParam;
     localStorage.setItem('preferred_lang', currentLang);
+  } else if (isKoPage) {
+    // Respect canonical Korean route on initial load for users and crawlers
+    currentLang = 'kr';
   } else {
     // 2. LocalStorage User Preference Priority
     const savedLang = localStorage.getItem('preferred_lang');
@@ -1049,8 +1053,11 @@ function toggleLanguage() {
 function applyLanguage(lang) {
   const dict = TRANSLATIONS[lang] || TRANSLATIONS['en'];
 
-  // Update browser tab document.title dynamically
+  // Update browser tab document.title and <html lang> dynamically
   const isCVPage = window.location.pathname.includes('cv.html');
+  if (!isCVPage) {
+    document.documentElement.setAttribute('lang', lang === 'kr' ? 'ko' : 'en');
+  }
   if (isCVPage && dict['cv_page_title']) {
     document.title = dict['cv_page_title'];
   } else if (dict['page_title']) {
