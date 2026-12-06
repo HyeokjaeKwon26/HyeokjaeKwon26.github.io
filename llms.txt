@@ -86,6 +86,6 @@ Ad-hoc Peer Reviewer for:
 - [Sinusitis](https://www.mdpi.com/journal/sinusitis)
 
 ## Open Source Projects
-- [SolarLess Navi](https://github.com/HyeokjaeKwon26/Solarless-Navi) (Android App, v1.3.37): Solar-aware smart navigation with MapLibre GL, 2.5D OSM/DEM terrain occlusion, and NREL SPA solar positioning
-- [My Travel Diary](https://github.com/HyeokjaeKwon26/My-Travel-Diary) (Android App, v2.1.0): Offline privacy-first travel story video reconstructor for Android (Kotlin / Jetpack Compose)
-- [My Travel Diary 3D](https://github.com/HyeokjaeKwon26/My-Travel-Diary-3D) (Android App, v2.1.0): Offline 3D globe & DEM terrain travel reconstructor using OpenGL ES 2.0
+- [SolarLess Navi](https://github.com/HyeokjaeKwon26/Solarless-Navi) (Android App, v1.3.45): Solar-aware smart navigation with MapLibre GL, 2.5D OSM/DEM terrain occlusion, NREL SPA solar positioning, combined departure-time & sustained-glare comparison, and drive diagnostics
+- [My Travel Diary](https://github.com/HyeokjaeKwon26/My-Travel-Diary) (Android App, v2.5.0): Offline privacy-first travel story video studio with Travel Shelf search, editable photo books & PDF export, and offline HTML exhibitions (Kotlin / Jetpack Compose)
+- [My Travel Diary 3D](https://github.com/HyeokjaeKwon26/My-Travel-Diary-3D) (Android App, v2.5.0): Offline 3D globe & DEM terrain travel reconstructor with Travel Shelf search, editable photo books, PDF export, and HTML exhibitions (OpenGL ES 2.0)
