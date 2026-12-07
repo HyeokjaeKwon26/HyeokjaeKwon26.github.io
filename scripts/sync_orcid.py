@@ -870,7 +870,7 @@ Ad-hoc Peer Reviewer for:
 {chr(10).join(rev_lines)}
 
 ## Open Source Projects
-- [SolarLess Navi](https://github.com/HyeokjaeKwon26/Solarless-Navi) (Android App, v1.3.46): Solar-aware smart navigation with centered 3D MapLibre GL map, 2.5D OSM/DEM terrain occlusion, NREL SPA solar positioning, combined departure-time & sustained-glare comparison, arrival transition to free drive, and drive diagnostics
+- [SolarLess Navi](https://github.com/HyeokjaeKwon26/Solarless-Navi) (Android App, v1.3.49): Solar-aware smart navigation with 3D vector & tilted satellite views, driver eye-height & low-sun 2.5D occlusion, NREL SPA, combined departure-time & sustained-glare comparison, opt-in live alternatives, arrival free drive, and drive diagnostics
 - [My Travel Diary](https://github.com/HyeokjaeKwon26/My-Travel-Diary) (Android App, v2.7.0): Offline privacy-first travel diary & video studio with redesigned road/river maps, interactive playback timeline, auto subtitles & opening preview, Travel Shelf search, editable photo books (PDF), and HTML exhibitions
 - [My Travel Diary 3D](https://github.com/HyeokjaeKwon26/My-Travel-Diary-3D) (Android App, v2.7.0): Offline 3D globe & DEM terrain travel reconstructor with enhanced terrain shading, wide-area labels, interactive playback timeline, auto subtitles, Travel Shelf search, editable photo books (PDF), and HTML exhibitions
 """

@@ -46,7 +46,7 @@ const TRANSLATIONS = {
     
     solarless_title: "SolarLess Navi (Solar-Aware Smart Navigation)",
     solarless_badge: "Android App",
-    solarless_desc: "An experimental solar-aware smart navigation system comparing Fastest, Glare-Avoidance (CIE Stiles–Holladay), and Shade-Priority routes. Features MapLibre GL vector rendering with centered 3D heading-up orientation, precalculated 2.5D building & terrain occlusion across the USA (4 regions) and South Korea (154,000+ tiles), NREL SPA solar positioning, Open-Meteo DNI forecasts, combined departure-time & sustained-glare detour comparison, parallel-road heading checks, voice turn guidance, arrival transition to free drive (wake-lock, parking save & next-leg summary), and post-drive glare & performance diagnostics.",
+    solarless_desc: "An experimental solar-aware smart navigation system comparing Fastest, Glare-Avoidance (CIE Stiles–Holladay), and Shade-Priority routes. Features MapLibre GL vector & lightweight 3D tilted satellite views (with pull-down free drive), precalculated 2.5D building & terrain occlusion across the USA (4 regions) and South Korea (154,000+ tiles) calibrated with driver eye height and low-sun sensitivity, NREL SPA, Open-Meteo DNI forecasts, combined departure-time & sustained-glare detour comparison, opt-in live route alternatives, voice guidance, arrival free-drive summary, and post-drive diagnostics.",
     solarless_tech: "Tech Stack: TypeScript, Capacitor 6.2 (Android), MapLibre GL (Vector / 3D Heading-Up), NREL SPA, Bird Clear-Sky Model, Open-Meteo, 2.5D OSM/DEM Terrain, OSRM",
     solarless_btn: "View GitHub Repository",
     
@@ -180,7 +180,7 @@ const TRANSLATIONS = {
     
     solarless_title: "SolarLess Navi (태양광 및 눈부심·그늘 분석 스마트 내비게이션)",
     solarless_badge: "Android 앱",
-    solarless_desc: "태양 위치, 진행 방향, 건물·터널·지형 차광을 종합 분석해 빠른 경로, 전방 눈부심 회피 경로(CIE 모델), 그늘 우선 경로를 비교·안내하는 스마트 내비게이션. 중앙 정렬 3D 헤딩업 벡터 지도, 미국 4대 권역 및 대한민국 전역 154,000개 이상 타일의 2.5D 건물·지형 차광 사전계산 데이터셋, NREL SPA 태양 위치 알고리즘, Open-Meteo 직달일사 예보, 출발시각·경로 통합 눈부심 비교, 지속 눈부심 회피 우회 탐색, 평행도로 방향 검사, 도착 후 자유 주행 전환(화면 꺼짐 방지·주차 저장·다음 경유지 요약) 및 주행 복기 눈부심·성능 진단 기능을 지원합니다.",
+    solarless_desc: "태양 위치, 진행 방향, 건물·터널·지형 차광을 종합 분석해 빠른 경로, 전방 눈부심 회피 경로(CIE 모델), 그늘 우선 경로를 비교·안내하는 스마트 내비게이션. 3D 헤딩업 벡터 및 경량 3D 틸트 위성 지도(아래로 끌어 자유 주행 지원), 미국 4대 권역·대한민국 154,000+ 타일의 운전자 눈높이·낮은 태양 민감도 반영 2.5D 차광 데이터셋, NREL SPA, Open-Meteo 직달일사 예보, 출발시각·지속 눈부심 통합 비교, 안내 중 동의 기반 대안 경로 제안, 도착 후 자유 주행·도착 요약 및 주행 복기 눈부심·성능 진단을 지원합니다.",
     solarless_tech: "주요 기술: TypeScript, Capacitor 6.2 (Android), MapLibre GL (벡터 / 3D 헤딩업), NREL SPA, Bird Solar Model, Open-Meteo, 2.5D OSM/DEM 지형, OSRM",
     solarless_btn: "GitHub 리파지토리 방문",
     
@@ -769,8 +769,8 @@ function executeCLICommand(cmd) {
       responseHTML = `
         <div class="cli-highlight">Personal & Open Source Projects:</div>
         <div style="margin-bottom:10px;">
-          <div>  <strong class="cli-success">1. SolarLess Navi</strong> [v1.3.46] (태양광 및 눈부심·그늘 분석 스마트 내비게이션) ☀️🕶️</div>
-          <div>  • Description: Solar-aware smart navigation with centered 3D heading-up map, 2.5D building & terrain occlusion across USA/Korea (154K+ tiles), combined departure-time & sustained-glare detour comparison, arrival transition to free drive & diagnostics.</div>
+          <div>  <strong class="cli-success">1. SolarLess Navi</strong> [v1.3.49] (태양광 및 눈부심·그늘 분석 스마트 내비게이션) ☀️🕶️</div>
+          <div>  • Description: Solar-aware smart navigation with 3D vector & tilted satellite views, 2.5D building & terrain occlusion across USA/Korea (154K+ tiles) with driver eye-height/low-sun sensitivity, departure-time glare comparison, opt-in live alternatives, arrival free-drive & diagnostics.</div>
           <div>  • Tech Stack: TypeScript, Capacitor 6.2 (Android), MapLibre GL, NREL SPA, Bird Solar Model, Open-Meteo, 2.5D OSM/DEM Terrain, OSRM</div>
           <div>  • GitHub: <a href="https://github.com/HyeokjaeKwon26/Solarless-Navi" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline;">https://github.com/HyeokjaeKwon26/Solarless-Navi</a></div>
         </div>
