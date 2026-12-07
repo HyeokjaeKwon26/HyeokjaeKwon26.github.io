@@ -46,19 +46,19 @@ const TRANSLATIONS = {
     
     solarless_title: "SolarLess Navi (Solar-Aware Smart Navigation)",
     solarless_badge: "Android App",
-    solarless_desc: "An experimental solar-aware smart navigation system comparing Fastest, Glare-Avoidance (CIE Stiles–Holladay), and Shade-Priority routes. Features MapLibre GL vector rendering with 3D heading-up orientation, precalculated 2.5D building & terrain occlusion across the USA (4 regions) and South Korea (154,000+ tiles), NREL SPA solar positioning, Open-Meteo DNI forecasts, combined departure-time & sustained-glare detour comparison, parallel-road heading checks, voice turn guidance, saved-route resume, and post-drive glare & performance diagnostics.",
+    solarless_desc: "An experimental solar-aware smart navigation system comparing Fastest, Glare-Avoidance (CIE Stiles–Holladay), and Shade-Priority routes. Features MapLibre GL vector rendering with centered 3D heading-up orientation, precalculated 2.5D building & terrain occlusion across the USA (4 regions) and South Korea (154,000+ tiles), NREL SPA solar positioning, Open-Meteo DNI forecasts, combined departure-time & sustained-glare detour comparison, parallel-road heading checks, voice turn guidance, arrival transition to free drive (wake-lock, parking save & next-leg summary), and post-drive glare & performance diagnostics.",
     solarless_tech: "Tech Stack: TypeScript, Capacitor 6.2 (Android), MapLibre GL (Vector / 3D Heading-Up), NREL SPA, Bird Clear-Sky Model, Open-Meteo, 2.5D OSM/DEM Terrain, OSRM",
     solarless_btn: "View GitHub Repository",
     
     travel_diary_title: "My Travel Diary (Offline Cinematic Travel Story Reconstructor)",
     travel_diary_badge: "Android App",
-    travel_diary_desc: "A 100% offline, privacy-first cinematic travel story reconstructor & video creation studio for Android. Transforms Google Timeline JSON and on-device photos/videos into animated 2D journey playback with transport characters, camera-only recording gaps, and destination time-zone calendar accuracy. Features Travel Shelf cross-trip search, editable photo books with PDF export, up to 12-chapter offline HTML photo exhibitions, video clip & BGM mixing, 1080p/720p MP4 export, and lossless photo-inclusive ZIP backup.",
+    travel_diary_desc: "A 100% offline, privacy-first cinematic travel story reconstructor & video creation studio for Android. Redesigned offline road/river maps with overlap-free labels, interactive date navigation, and live playback timeline with distance & photo markers. Supports animated 2D journey playback, destination time-zone accuracy, Travel Shelf cross-trip search, editable photo books (PDF), 12-chapter offline HTML photo exhibitions, automatic subtitles & title suggestions, video opening preview, 1080p/720p MP4 export, and photo-inclusive ZIP backup.",
     travel_diary_tech: "Tech Stack: Android, Kotlin, Jetpack Compose, Material Design 3, MediaCodec (H.264/AAC MP4), Custom Vector Canvas Engine, Coil, WGS-84 Geodesic",
     travel_diary_btn: "View GitHub Repository",
     
     travel_diary_3d_title: "My Travel Diary 3D (Offline 3D Globe Travel Reconstructor)",
     travel_diary_3d_badge: "Android App",
-    travel_diary_3d_desc: "An offline 3D globe & real-world DEM terrain travel reconstructor for Android. Simulates journeys on OpenGL ES 2.0 3D terrain meshes with dynamic bouncing 3D vehicle models, camera-only gap transitions, destination time-zone playback, Travel Shelf cross-trip search, editable photo books with PDF export, up to 12-chapter offline HTML photo exhibitions, video clip audio mixing, and hardware-accelerated 1080p/720p H.264 MP4 export.",
+    travel_diary_3d_desc: "An offline 3D globe & real-world DEM terrain travel reconstructor for Android. Features enhanced terrain shading, wide-area labels & route styling, interactive date navigation, live playback timeline with distance/photo markers, dynamic 3D vehicle models, Travel Shelf search, editable photo books (PDF), 12-chapter offline HTML exhibitions, automatic subtitles & opening video preview, and hardware-accelerated 1080p/720p H.264 MP4 export.",
     travel_diary_3d_tech: "Tech Stack: Android, Kotlin, Jetpack Compose, OpenGL ES 2.0, Mapzen / USGS Elevation DEM, MediaCodec (H.264/AAC MP4), Room, Material Design 3",
     travel_diary_3d_btn: "View GitHub Repository",
     
@@ -180,19 +180,19 @@ const TRANSLATIONS = {
     
     solarless_title: "SolarLess Navi (태양광 및 눈부심·그늘 분석 스마트 내비게이션)",
     solarless_badge: "Android 앱",
-    solarless_desc: "태양 위치, 진행 방향, 건물·터널·지형 차광을 종합 분석해 빠른 경로, 전방 눈부심 회피 경로(CIE 모델), 그늘 우선 경로를 비교·안내하는 스마트 내비게이션. MapLibre GL 기반 3D 헤딩업 벡터 지도, 미국 4대 권역 및 대한민국 전역 154,000개 이상 타일의 2.5D 건물·지형 차광 사전계산 데이터셋, NREL SPA 태양 위치 알고리즘, Open-Meteo 직달일사 예보, 사전계산 건물·지형 기반 출발시각·경로 통합 눈부심 비교, 지속 눈부심 회피 우회 탐색, 평행도로 방향 검사, 음성 턴바이턴 안내, 저장 경로 이어가기 및 주행 복기 눈부심·성능 진단 기능을 지원합니다.",
+    solarless_desc: "태양 위치, 진행 방향, 건물·터널·지형 차광을 종합 분석해 빠른 경로, 전방 눈부심 회피 경로(CIE 모델), 그늘 우선 경로를 비교·안내하는 스마트 내비게이션. 중앙 정렬 3D 헤딩업 벡터 지도, 미국 4대 권역 및 대한민국 전역 154,000개 이상 타일의 2.5D 건물·지형 차광 사전계산 데이터셋, NREL SPA 태양 위치 알고리즘, Open-Meteo 직달일사 예보, 출발시각·경로 통합 눈부심 비교, 지속 눈부심 회피 우회 탐색, 평행도로 방향 검사, 도착 후 자유 주행 전환(화면 꺼짐 방지·주차 저장·다음 경유지 요약) 및 주행 복기 눈부심·성능 진단 기능을 지원합니다.",
     solarless_tech: "주요 기술: TypeScript, Capacitor 6.2 (Android), MapLibre GL (벡터 / 3D 헤딩업), NREL SPA, Bird Solar Model, Open-Meteo, 2.5D OSM/DEM 지형, OSRM",
     solarless_btn: "GitHub 리파지토리 방문",
     
     travel_diary_title: "My Travel Diary (오프라인 시네마틱 여행 다이어리)",
     travel_diary_badge: "Android 앱",
-    travel_diary_desc: "외부 서버 통신 없이 100% 기기 내부(On-device)에서 동작하는 프라이버시 중심 오프라인 시네마틱 여행 다이어리 및 비디오 스튜디오 앱. 구글 타임라인 JSON과 사진·동영상 타임스탬프를 결합하여 이동수단 애니메이션 경로 재생(기록 누락 구간 카메라 이동 및 여행지 시간대 반영), 다중 여행 통합 검색(여행 서재), 편집형 포토북·PDF 내보내기, 최대 12장 오프라인 HTML 사진전 생성, 동영상·배경음악 음량 믹싱, 1080p/720p MP4 제작 및 사진 포함 무손실 ZIP 백업을 지원합니다.",
+    travel_diary_desc: "외부 서버 통신 없이 100% 기기 내부(On-device)에서 동작하는 오프라인 시네마틱 여행 다이어리 및 비디오 스튜디오 앱. 오프라인 도로·하천과 겹침 없는 지명 지도, 지도 날짜 선택, 거리·사진 마커 포함 여정 재생 타임라인을 제공하며, 여행지 시간대 반영 2D 재생, 여행 서재 통합 검색, 편집형 포토북·PDF, 최대 12장 오프라인 HTML 사진전, 자동 자막·추천 제목 및 오프닝 미리보기, 1080p/720p MP4 제작 및 무손실 ZIP 백업을 지원합니다.",
     travel_diary_tech: "주요 기술: Android, Kotlin, Jetpack Compose, Material Design 3, MediaCodec (H.264/AAC MP4), 커스텀 벡터 캔버스 엔진, Coil, WGS-84 Geodesic",
     travel_diary_btn: "GitHub 리파지토리 방문",
     
     travel_diary_3d_title: "My Travel Diary 3D (오프라인 3D 지구본 여행 다이어리)",
     travel_diary_3d_badge: "Android 앱",
-    travel_diary_3d_desc: "OpenGL ES 2.0 기반 3D 지구본과 실제 공개 고도 DEM 지형 메쉬(Mapzen/USGS) 위에서 이동 경로를 입체적으로 시뮬레이션하는 오프라인 3D 여행 다이어리 Android 앱. 물리 바운스가 적용된 3D 차량·항공기 모델과 기록 누락 구간 카메라 전환, 여행지 시간대 기준 재생, 여행 서재 통합 검색, 편집형 포토북·PDF 내보내기, 최대 12장 오프라인 HTML 사진전, 동영상·배경음악 음량 믹싱, 온디바이스 1080p/720p H.264 MP4 제작 및 사진 포함 무손실 ZIP 백업을 제공합니다.",
+    travel_diary_3d_desc: "OpenGL ES 2.0 기반 3D 지구본과 실제 고도 DEM 지형 메쉬(Mapzen/USGS) 위에서 이동 경로를 입체적으로 시뮬레이션하는 오프라인 3D 여행 다이어리 Android 앱. 개선된 지형 음영·경로선 및 광역 지명/도로 지도, 지도 날짜 선택, 거리·사진 마커 포함 여정 재생 타임라인, 여행 서재 통합 검색, 편집형 포토북·PDF, 최대 12장 HTML 사진전, 자동 자막·추천 제목·오프닝 미리보기 및 온디바이스 1080p/720p H.264 MP4 제작을 제공합니다.",
     travel_diary_3d_tech: "주요 기술: Android, Kotlin, Jetpack Compose, OpenGL ES 2.0, Mapzen / USGS 고도 DEM, MediaCodec (H.264/AAC MP4), Room, Material Design 3",
     travel_diary_3d_btn: "GitHub 리파지토리 방문",
     
@@ -769,20 +769,20 @@ function executeCLICommand(cmd) {
       responseHTML = `
         <div class="cli-highlight">Personal & Open Source Projects:</div>
         <div style="margin-bottom:10px;">
-          <div>  <strong class="cli-success">1. SolarLess Navi</strong> [v1.3.45] (태양광 및 눈부심·그늘 분석 스마트 내비게이션) ☀️🕶️</div>
-          <div>  • Description: Solar-aware smart navigation with MapLibre GL 3D heading-up map, 2.5D building & terrain occlusion across USA/Korea (154K+ tiles), combined departure-time & sustained-glare detour comparison, NREL SPA, voice turn guidance, and drive diagnostics.</div>
+          <div>  <strong class="cli-success">1. SolarLess Navi</strong> [v1.3.46] (태양광 및 눈부심·그늘 분석 스마트 내비게이션) ☀️🕶️</div>
+          <div>  • Description: Solar-aware smart navigation with centered 3D heading-up map, 2.5D building & terrain occlusion across USA/Korea (154K+ tiles), combined departure-time & sustained-glare detour comparison, arrival transition to free drive & diagnostics.</div>
           <div>  • Tech Stack: TypeScript, Capacitor 6.2 (Android), MapLibre GL, NREL SPA, Bird Solar Model, Open-Meteo, 2.5D OSM/DEM Terrain, OSRM</div>
           <div>  • GitHub: <a href="https://github.com/HyeokjaeKwon26/Solarless-Navi" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline;">https://github.com/HyeokjaeKwon26/Solarless-Navi</a></div>
         </div>
         <div style="margin-bottom:10px;">
-          <div>  <strong class="cli-success">2. My Travel Diary</strong> [v2.5.0] (오프라인 시네마틱 여행 다이어리) 🗺️🎬</div>
-          <div>  • Description: 100% offline travel story reconstructor & video studio with Travel Shelf search, editable photo books & PDF export, 12-chapter HTML photo exhibitions, camera-only gap handling, BGM/audio mixing, and 1080p MP4 export.</div>
+          <div>  <strong class="cli-success">2. My Travel Diary</strong> [v2.7.0] (오프라인 시네마틱 여행 다이어리) 🗺️🎬</div>
+          <div>  • Description: 100% offline travel diary & video studio with redesigned road/river maps, interactive playback timeline, auto subtitles & opening preview, Travel Shelf search, editable photo books (PDF), 12-chapter HTML exhibitions, and 1080p MP4 export.</div>
           <div>  • Tech Stack: Android, Kotlin, Jetpack Compose, Material Design 3, MediaCodec (H.264/AAC MP4), Custom Vector Canvas, Coil</div>
           <div>  • GitHub: <a href="https://github.com/HyeokjaeKwon26/My-Travel-Diary" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline;">https://github.com/HyeokjaeKwon26/My-Travel-Diary</a></div>
         </div>
         <div>
-          <div>  <strong class="cli-success">3. My Travel Diary 3D</strong> [v2.5.0] (오프라인 3D 지구본 여행 다이어리) 🌐⛰️</div>
-          <div>  • Description: Offline 3D globe & USGS DEM terrain reconstructor with Travel Shelf search, editable photo books & PDF export, 12-chapter HTML exhibitions, camera-only gap transitions, and on-device MP4 export.</div>
+          <div>  <strong class="cli-success">3. My Travel Diary 3D</strong> [v2.7.0] (오프라인 3D 지구본 여행 다이어리) 🌐⛰️</div>
+          <div>  • Description: Offline 3D globe & USGS DEM terrain reconstructor with enhanced terrain shading, wide-area labels, interactive playback timeline, auto subtitles & opening preview, Travel Shelf search, editable photo books (PDF), and 1080p MP4 export.</div>
           <div>  • Tech Stack: Android, Kotlin, Jetpack Compose, OpenGL ES 2.0, Mapzen / USGS Elevation DEM, MediaCodec (H.264/AAC MP4), Room</div>
           <div>  • GitHub: <a href="https://github.com/HyeokjaeKwon26/My-Travel-Diary-3D" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline;">https://github.com/HyeokjaeKwon26/My-Travel-Diary-3D</a></div>
         </div>
