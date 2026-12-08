@@ -52,14 +52,14 @@ const TRANSLATIONS = {
     
     travel_diary_title: "My Travel Diary (Offline Cinematic Travel Story Reconstructor)",
     travel_diary_badge: "Android App",
-    travel_diary_desc: "A 100% offline, privacy-first cinematic travel story reconstructor & video creation studio for Android. Features on-device AI photo curation (analyzing scene, expression, sharpness & route coverage with explainable selection reasons and cut-by-cut photo counts), redesigned road/river maps with overlap-free labels, interactive playback timeline, destination time-zone accuracy, Travel Shelf search, editable photo books (PDF), 12-chapter offline HTML exhibitions, automatic subtitles, 1080p/720p MP4 export, and ZIP backup.",
-    travel_diary_tech: "Tech Stack: Android, Kotlin, Jetpack Compose, Material Design 3, MediaCodec (H.264/AAC MP4), Custom Vector Canvas Engine, Coil, WGS-84 Geodesic",
+    travel_diary_desc: "A 100% offline, privacy-first cinematic travel story reconstructor & video creation studio for Android. Features 5 illustrated seasonal map themes (Realm, Ink Landscape, Miniature Adventure, Pixel RPG, National Park Atlas) driven by land cover, elevation & climate normals (plus optional 10° regional packs via My-Travel-Diary-Maps), offline Natural Earth regional labels, look-ahead camera path planning with 60 fps MP4 export, full-frame aspect-preserving photos (tap-to-pause full-screen zoom), bundled exhibition scores, on-device AI photo curation, Travel Shelf search, editable photo books (PDF), and ZIP backup.",
+    travel_diary_tech: "Tech Stack: Android, Kotlin, Jetpack Compose, Material Design 3, MediaCodec (H.264/AAC MP4), Custom Vector Canvas Engine, Natural Earth, Coil, WGS-84 Geodesic",
     travel_diary_btn: "View GitHub Repository",
     
     travel_diary_3d_title: "My Travel Diary 3D (Offline 3D Globe Travel Reconstructor)",
     travel_diary_3d_badge: "Android App",
-    travel_diary_3d_desc: "An offline 3D globe & real-world DEM terrain travel reconstructor for Android. Features on-device AI photo curation (scene/expression/sharpness scoring & route coverage with explainable reasons and cut-by-cut counts), enhanced terrain shading, wide-area labels & route styling, interactive playback timeline, dynamic 3D vehicle models, Travel Shelf search, editable photo books (PDF), 12-chapter HTML exhibitions, automatic subtitles, and hardware-accelerated 1080p/720p H.264 MP4 export.",
-    travel_diary_3d_tech: "Tech Stack: Android, Kotlin, Jetpack Compose, OpenGL ES 2.0, Mapzen / USGS Elevation DEM, MediaCodec (H.264/AAC MP4), Room, Material Design 3",
+    travel_diary_3d_desc: "An offline 3D globe & real-world DEM terrain travel reconstructor for Android. Features 5 illustrated seasonal map themes (Realm, Ink Landscape, Miniature Adventure, Pixel RPG, National Park Atlas) with terrain-anchored upright scenery and optional 10° regional land-cover packs (My-Travel-Diary-Maps), offline Natural Earth regional labels, look-ahead camera path planning with terrain map blending and 60 fps MP4 export, full-frame photos with tap-to-pause zoom, bundled exhibition scores, on-device AI photo curation, Travel Shelf search, and editable photo books (PDF).",
+    travel_diary_3d_tech: "Tech Stack: Android, Kotlin, Jetpack Compose, OpenGL ES 2.0, Mapzen / USGS Elevation DEM, Natural Earth, MediaCodec (H.264/AAC MP4), Room, Material Design 3",
     travel_diary_3d_btn: "View GitHub Repository",
     
     tab_all: "All",
@@ -186,14 +186,14 @@ const TRANSLATIONS = {
     
     travel_diary_title: "My Travel Diary (오프라인 시네마틱 여행 다이어리)",
     travel_diary_badge: "Android 앱",
-    travel_diary_desc: "외부 서버 통신 없이 100% 기기 내부(On-device)에서 동작하는 오프라인 시네마틱 여행 다이어리 및 비디오 스튜디오 앱. 기기 내 AI 사진 큐레이션(장면·표정·선명도·경로 분포 분석, 선정 이유 및 길이별 사진 수 비교 표시), 오프라인 도로·하천과 겹침 없는 지명 지도, 여정 재생 타임라인, 여행 서재 통합 검색, 편집형 포토북·PDF, 최대 12장 HTML 사진전, 자동 자막·추천 제목 및 1080p/720p MP4 제작을 지원합니다.",
-    travel_diary_tech: "주요 기술: Android, Kotlin, Jetpack Compose, Material Design 3, MediaCodec (H.264/AAC MP4), 커스텀 벡터 캔버스 엔진, Coil, WGS-84 Geodesic",
+    travel_diary_desc: "외부 서버 통신 없이 100% 기기 내부(On-device)에서 동작하는 오프라인 시네마틱 여행 다이어리 및 비디오 스튜디오 앱. 토지 피복·고도·계절 기후를 반영한 5종 일러스트 테마 지도(문명 대륙·삼국지 산수화·미니어처 어드벤처·픽셀 RPG·국립공원 여행 지도, My-Travel-Diary-Maps 10° 상세 팩 연동), 오프라인 Natural Earth 지역명 표기, 선행 경로 카메라 계획 및 60 fps MP4 제작, 원본 비율 큰 사진 보기(터치 일시정지 확대), 내장 오프라인 전시 배경음악, 기기 내 AI 사진 큐레이션, 여행 서재 통합 검색, 편집형 포토북·PDF, ZIP 백업을 지원합니다.",
+    travel_diary_tech: "주요 기술: Android, Kotlin, Jetpack Compose, Material Design 3, MediaCodec (H.264/AAC MP4), 커스텀 벡터 캔버스 엔진, Natural Earth, Coil, WGS-84 Geodesic",
     travel_diary_btn: "GitHub 리파지토리 방문",
     
     travel_diary_3d_title: "My Travel Diary 3D (오프라인 3D 지구본 여행 다이어리)",
     travel_diary_3d_badge: "Android 앱",
-    travel_diary_3d_desc: "OpenGL ES 2.0 기반 3D 지구본과 실제 고도 DEM 지형 메쉬(Mapzen/USGS) 위에서 이동 경로를 입체적으로 시뮬레이션하는 오프라인 3D 여행 다이어리 Android 앱. 기기 내 AI 사진 큐레이션(장면·표정·선명도·경로 분포 분석 및 선정 이유·길이별 사진 수 비교), 개선된 지형 음영·광역 지명 지도, 여정 재생 타임라인, 여행 서재 통합 검색, 포토북·PDF, 최대 12장 HTML 사진전 및 1080p/720p H.264 MP4 제작을 제공합니다.",
-    travel_diary_3d_tech: "주요 기술: Android, Kotlin, Jetpack Compose, OpenGL ES 2.0, Mapzen / USGS 고도 DEM, MediaCodec (H.264/AAC MP4), Room, Material Design 3",
+    travel_diary_3d_desc: "OpenGL ES 2.0 기반 3D 지구본과 실제 고도 DEM 지형 메쉬(Mapzen/USGS) 위에서 이동 경로를 입체적으로 시뮬레이션하는 오프라인 3D 여행 다이어리 Android 앱. 지형에 고정된 5종 계절·지역 일러스트 테마 지도(문명 대륙·삼국지 산수화·미니어처·픽셀 RPG·국립공원, My-Travel-Diary-Maps 상세 팩 지원), 오프라인 Natural Earth 지역명, 선행 카메라 경로 계획·지형 지도 전환 페이딩 및 60 fps MP4 제작, 터치 확대 전체 사진, 내장 전시 배경음악, 기기 내 AI 사진 큐레이션, 여행 서재 통합 검색, 포토북·PDF를 제공합니다.",
+    travel_diary_3d_tech: "주요 기술: Android, Kotlin, Jetpack Compose, OpenGL ES 2.0, Mapzen / USGS 고도 DEM, Natural Earth, MediaCodec (H.264/AAC MP4), Room, Material Design 3",
     travel_diary_3d_btn: "GitHub 리파지토리 방문",
     
     tab_all: "전체",
@@ -775,16 +775,21 @@ function executeCLICommand(cmd) {
           <div>  • GitHub: <a href="https://github.com/HyeokjaeKwon26/Solarless-Navi" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline;">https://github.com/HyeokjaeKwon26/Solarless-Navi</a></div>
         </div>
         <div style="margin-bottom:10px;">
-          <div>  <strong class="cli-success">2. My Travel Diary</strong> [v2.8.0] (오프라인 시네마틱 여행 다이어리) 🗺️🎬</div>
-          <div>  • Description: 100% offline travel diary & video studio with on-device AI photo curation (route coverage & explainable picks), redesigned road/river maps, interactive playback timeline, auto subtitles, Travel Shelf search, editable photo books (PDF), 12-chapter HTML exhibitions & 1080p MP4 export.</div>
-          <div>  • Tech Stack: Android, Kotlin, Jetpack Compose, Material Design 3, MediaCodec (H.264/AAC MP4), Custom Vector Canvas, Coil</div>
+          <div>  <strong class="cli-success">2. My Travel Diary</strong> [v3.4.0] (오프라인 시네마틱 여행 다이어리) 🗺️🎬</div>
+          <div>  • Description: 100% offline travel diary & video studio with 5 seasonal illustrated map themes (Realm, Ink Landscape, Miniature Adventure, Pixel RPG, National Park Atlas), offline Natural Earth labels, look-ahead camera paths & 60 fps MP4 export, full-frame tap-to-pause photos, exhibition scores, on-device AI photo curation, Travel Shelf & PDF photo books.</div>
+          <div>  • Tech Stack: Android, Kotlin, Jetpack Compose, Material Design 3, MediaCodec (H.264/AAC MP4), Custom Vector Canvas, Natural Earth, Coil</div>
           <div>  • GitHub: <a href="https://github.com/HyeokjaeKwon26/My-Travel-Diary" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline;">https://github.com/HyeokjaeKwon26/My-Travel-Diary</a></div>
         </div>
-        <div>
-          <div>  <strong class="cli-success">3. My Travel Diary 3D</strong> [v2.8.0] (오프라인 3D 지구본 여행 다이어리) 🌐⛰️</div>
-          <div>  • Description: Offline 3D globe & USGS DEM terrain reconstructor with on-device AI photo curation (route coverage & explainable picks), enhanced terrain shading, wide-area labels, interactive playback timeline, Travel Shelf search, editable photo books (PDF) & 1080p MP4 export.</div>
-          <div>  • Tech Stack: Android, Kotlin, Jetpack Compose, OpenGL ES 2.0, Mapzen / USGS Elevation DEM, MediaCodec (H.264/AAC MP4), Room</div>
+        <div style="margin-bottom:10px;">
+          <div>  <strong class="cli-success">3. My Travel Diary 3D</strong> [v3.4.0] (오프라인 3D 지구본 여행 다이어리) 🌐⛰️</div>
+          <div>  • Description: Offline 3D globe & USGS DEM terrain reconstructor with 5 seasonal illustrated themes anchored upright to terrain, offline Natural Earth labels, look-ahead camera paths with terrain transition fading & 60 fps MP4 export, full-frame photos, exhibition scores, on-device AI photo curation, Travel Shelf & PDF photo books.</div>
+          <div>  • Tech Stack: Android, Kotlin, Jetpack Compose, OpenGL ES 2.0, Mapzen / USGS Elevation DEM, Natural Earth, MediaCodec (H.264/AAC MP4), Room</div>
           <div>  • GitHub: <a href="https://github.com/HyeokjaeKwon26/My-Travel-Diary-3D" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline;">https://github.com/HyeokjaeKwon26/My-Travel-Diary-3D</a></div>
+        </div>
+        <div>
+          <div>  <strong class="cli-success">4. My Travel Diary Maps</strong> [world-v1.0.0] (오프라인 토지 피복·기후 지도 데이터셋) 🌍🌲</div>
+          <div>  • Description: Companion open dataset providing 432 10° regional land-cover packs (120 cells/deg), Köppen–Geiger climate normals, and ETOPO 2022 elevation grids powering the seasonal map themes in My Travel Diary 2D & 3D.</div>
+          <div>  • GitHub: <a href="https://github.com/HyeokjaeKwon26/My-Travel-Diary-Maps" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline;">https://github.com/HyeokjaeKwon26/My-Travel-Diary-Maps</a></div>
         </div>
       `;
       break;
