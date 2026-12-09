@@ -95,7 +95,18 @@ ISSN_JOURNAL_MAP = {
     "1742-481x": "International Wound Journal",
     "1742-481X": "International Wound Journal",
     "1742-4801": "International Wound Journal",
-    "2054-1058": "Nursing Open"
+    "2054-1058": "Nursing Open",
+    "2079-7737": "Biology"
+}
+
+ISSN_URL_MAP = {
+    "2673-7426": "https://www.mdpi.com/journal/biomedinformatics",
+    "1718-7729": "https://www.mdpi.com/journal/curroncol",
+    "1660-4601": "https://www.mdpi.com/journal/ijerph",
+    "2077-0383": "https://www.mdpi.com/journal/jcm",
+    "2227-9032": "https://www.mdpi.com/journal/healthcare",
+    "2673-351x": "https://www.mdpi.com/journal/sinusitis",
+    "2079-7737": "https://www.mdpi.com/journal/biology"
 }
 
 def expand_journal_name(journal_str):
@@ -562,7 +573,7 @@ def fetch_all_orcid_peer_reviews():
                                 date_str = f"{y}-{m.zfill(2)}-{d.zfill(2)}" if (m and d) else y
                                 
                         journal_title = resolve_journal_from_issn(clean_issn)
-                        reviews.append({
+                        entry = {
                             'journal': journal_title,
                             'role': 'Reviewer',
                             'issn': clean_issn,
@@ -570,7 +581,11 @@ def fetch_all_orcid_peer_reviews():
                             'verified': True,
                             'completion_date': date_str,
                             'put_code': s.get('put-code')
-                        })
+                        }
+                        mapped_url = ISSN_URL_MAP.get(clean_issn)
+                        if mapped_url:
+                            entry['url'] = mapped_url
+                        reviews.append(entry)
     except Exception as e:
         print(f"[Peer Reviews] Error fetching ORCID peer reviews: {e}")
         

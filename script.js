@@ -538,6 +538,7 @@ function executeCLICommand(cmd) {
         responseHTML = `
           <div class="cli-highlight">Editorial & Peer Reviewer Activities:</div>
           <div>• Reviewer, Archives of Plastic Surgery (APS)</div>
+          <div>• Reviewer, Biology [ORCID Verified]</div>
           <div>• Reviewer, BioMedInformatics [ORCID Verified]</div>
           <div>• Reviewer, Current Oncology [ORCID Verified]</div>
           <div>• Reviewer, Healthcare [ORCID Verified]</div>
@@ -683,6 +684,7 @@ function executeCLICommand(cmd) {
         <div>• 3rd Place, Plastic Surgery Resident Quiz Bowl (PRS Korea 2017) - Nov. 2017</div>
         <div style="margin-top:6px;"><strong class="cli-highlight">Peer Reviewer Activities:</strong></div>
         <div>• Archives of Plastic Surgery (APS)</div>
+        <div>• Biology [ORCID Verified]</div>
         <div>• BioMedInformatics [ORCID Verified]</div>
         <div>• Current Oncology [ORCID Verified]</div>
         <div>• Healthcare [ORCID Verified]</div>
@@ -702,6 +704,7 @@ function executeCLICommand(cmd) {
       responseHTML = `
         <div class="cli-highlight">Editorial & Peer Reviewer Activities:</div>
         <div>• Reviewer, Archives of Plastic Surgery (APS)</div>
+        <div>• Reviewer, Biology [ORCID Verified]</div>
         <div>• Reviewer, BioMedInformatics [ORCID Verified]</div>
         <div>• Reviewer, Current Oncology [ORCID Verified]</div>
         <div>• Reviewer, Healthcare [ORCID Verified]</div>

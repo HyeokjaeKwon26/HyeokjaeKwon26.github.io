@@ -19,7 +19,7 @@
 - **학력**: KAIST 전산학 학사 (2010), 충남대학교 의무석사 (2014), 충남대학교 의학박사 (성형외과학 전공, 2023)
 - **주요 연구 분야**: 의료 인공지능(AI) 및 컴퓨터 비전 (안구 노출 비율 EER 분석, 3D Gaussian Splatting 수술 계측, 의료 VLM 신뢰성 평가 MedVIGIL), 가상현실(VR) 수술 전 환자 교육, 만성 상처 치료, 수술 부위 감염(SSI) 퇴원 후 감시 시스템, 유방재건 및 안면외상 재건
 - **주요 수상/자격**: 대한성형외과학회 Archives of Plastic Surgery 우수 심사위원상 (2026), 충남대학교병원 의무기록 작성 우수자상 (2024), 대한창상학회(JWMR) 우수 심사위원상 (2023), 전국 성형외과 전공의 골든벨 3위 (PRS Korea 2017), 대한창상학회 창상전문가(FKWA), 정보의학인증의(CPBMI), 정보처리기사
-- **학술 실적**: 국제·국내 학술지 논문 및 프리프린트 31편, 국제·국내 학술지 11종 동료 심사위원(Peer Reviewer) 활동
+- **학술 실적**: 국제·국내 학술지 논문 및 프리프린트 31편, 국제·국내 학술지 12종 동료 심사위원(Peer Reviewer) 활동
 - **한국어 공식 페이지**: https://hyeokjaekwon26.github.io/ko.html
 
 ## Current Appointments & Education
@@ -71,9 +71,10 @@
 30. **[Co-Author]** Reconstruction using local flaps for penoscrotal defects after ablation of skin lesions — Kyung H, Kwon H, Song S-H, Oh S-H. *Journal of Wound Management and Research. 2018; 14(1):37-43*. https://doi.org/10.22467/jwmr.2017.00220
 31. **[Co-Author]** A new method for stabilizing the columellar strut used in rhinoplasty: The trans-septal columellar stabilizing suture — Jeong JY, Kwon H, Piao Y, Oh S-H. *Journal of Oral and Maxillofacial Surgery. 2018; 76(1):165-168*. https://doi.org/10.1016/j.joms.2017.07.145
 
-## Editorial & Peer Reviewer Activities (11 Journals)
+## Editorial & Peer Reviewer Activities (12 Journals)
 Ad-hoc Peer Reviewer for:
 - [Archives of Plastic Surgery (APS)](https://www.thieme-connect.com/products/ejournals/journal/10.1055/s-00051611)
+- [Biology](https://www.mdpi.com/journal/biology)
 - [BioMedInformatics](https://www.mdpi.com/journal/biomedinformatics)
 - [Current Oncology](https://www.mdpi.com/journal/curroncol)
 - [Healthcare](https://www.mdpi.com/journal/healthcare)
