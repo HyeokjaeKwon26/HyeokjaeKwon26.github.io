@@ -1,4 +1,7 @@
 import urllib.request
+import urllib.error
+import argparse
+from datetime import datetime, timezone
 import json
 import os
 import re
@@ -24,7 +27,41 @@ KO_HTML_FILE = os.path.join(BASE_DIR, "ko.html")
 CV_HTML_FILE = os.path.join(BASE_DIR, "cv.html")
 SCRIPT_JS_FILE = os.path.join(BASE_DIR, "script.js")
 LLMS_TXT_FILE = os.path.join(BASE_DIR, "llms.txt")
+SITEMAP_FILE = os.path.join(BASE_DIR, "sitemap.xml")
 PDF_FILE = os.path.join(BASE_DIR, "assets", "Hyeokjae_Kwon_CV.pdf")
+
+GITHUB_OWNER = "HyeokjaeKwon26"
+GITHUB_PROJECTS = [
+    {
+        "repo": "Solarless-Navi",
+        "jsonld_name": "SolarLess Navi",
+        "cli_label": "SolarLess Navi",
+        "mode": "semver",
+        "default_version": "1.3.50",
+    },
+    {
+        "repo": "My-Travel-Diary",
+        "jsonld_name": "My Travel Diary",
+        "cli_label": "My Travel Diary",
+        "mode": "semver",
+        "default_version": "3.4.0",
+    },
+    {
+        "repo": "My-Travel-Diary-3D",
+        "jsonld_name": "My Travel Diary 3D",
+        "cli_label": "My Travel Diary 3D",
+        "mode": "semver",
+        "default_version": "3.4.0",
+    },
+    {
+        "repo": "My-Travel-Diary-Maps",
+        "jsonld_name": None,
+        "cli_label": "My Travel Diary Maps",
+        "mode": "tag",
+        "default_version": "world-v1.0.0",
+    },
+]
+_LATEST_PROJECT_VERSIONS = {}
 
 JOURNAL_MAP = {
     "J Craniofac Surg": "Journal of Craniofacial Surgery",
@@ -786,6 +823,194 @@ def generate_ko_html(idx_html=None, pub_count=None, rev_count=None):
         f.write(ko_html)
     print("Successfully generated Korean static page ko.html.")
 
+def _get_project_versions():
+    """Return latest known display versions keyed by repo name (from cache or current files)."""
+    versions = {p["repo"]: p["default_version"] for p in GITHUB_PROJECTS}
+    if os.path.exists(INDEX_HTML_FILE):
+        with open(INDEX_HTML_FILE, 'r', encoding='utf-8') as f:
+            idx_src = f.read()
+        for proj in GITHUB_PROJECTS:
+            if proj["jsonld_name"]:
+                m = re.search(
+                    r'"@type"\s*:\s*"SoftwareApplication"\s*,\s*"name"\s*:\s*"'
+                    + re.escape(proj["jsonld_name"])
+                    + r'"[^{}]*?"softwareVersion"\s*:\s*"([^"]+)"',
+                    idx_src,
+                    re.DOTALL,
+                )
+                if m:
+                    versions[proj["repo"]] = m.group(1)
+    if os.path.exists(SCRIPT_JS_FILE):
+        with open(SCRIPT_JS_FILE, 'r', encoding='utf-8') as f:
+            js_src = f.read()
+        for proj in GITHUB_PROJECTS:
+            if proj["mode"] == "tag":
+                m = re.search(
+                    r'<strong class="cli-success">\d+\.\s*'
+                    + re.escape(proj["cli_label"])
+                    + r'</strong>\s*\[([^\]]+)\]',
+                    js_src,
+                )
+                if m:
+                    versions[proj["repo"]] = m.group(1)
+    versions.update(_LATEST_PROJECT_VERSIONS)
+    return versions
+
+def _format_display_version(proj, version_value):
+    return f"v{version_value}" if proj["mode"] == "semver" else version_value
+
+def _fetch_latest_github_version(proj):
+    """Fetch latest non-draft, non-prerelease GitHub release version for a tracked repo."""
+    repo = proj["repo"]
+    url = f"https://api.github.com/repos/{GITHUB_OWNER}/{repo}/releases/latest"
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "HyeokjaeKwon26-Portfolio-Sync/1.0",
+    }
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token.strip()}"
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode('utf-8'))
+    except Exception as e:
+        print(f"[GitHub] Warning: failed to fetch latest release for {repo}: {e}")
+        return None
+
+    tag = (data.get("tag_name") or "").strip()
+    if not tag:
+        return None
+    if proj["mode"] == "semver":
+        m = re.search(r'(\d+\.\d+\.\d+(?:[-+.][0-9A-Za-z-]+)*)', tag)
+        if not m:
+            print(f"[GitHub] Warning: could not parse semver from tag '{tag}' in {repo}.")
+            return None
+        return m.group(1)
+    return tag
+
+def _bump_site_updated_dates(date_str=None, include_cv=False):
+    """Update Site Updated, JSON-LD dateModified, and sitemap.xml lastmod dates."""
+    date_str = date_str or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if os.path.exists(INDEX_HTML_FILE):
+        with open(INDEX_HTML_FILE, 'r', encoding='utf-8') as f:
+            idx_src = f.read()
+        new_idx = re.sub(r'<!-- Site Updated:\s*\d{4}-\d{2}-\d{2}\s*-->', f'<!-- Site Updated: {date_str} -->', idx_src, count=1)
+        new_idx = re.sub(r'("dateModified"\s*:\s*")\d{4}-\d{2}-\d{2}(")', rf'\g<1>{date_str}\g<2>', new_idx, count=1)
+        if new_idx != idx_src:
+            with open(INDEX_HTML_FILE, 'w', encoding='utf-8') as f:
+                f.write(new_idx)
+            print(f"Updated index.html metadata date to {date_str}.")
+
+    if os.path.exists(SITEMAP_FILE):
+        with open(SITEMAP_FILE, 'r', encoding='utf-8') as f:
+            sm_src = f.read()
+        targets = ['https://hyeokjaekwon26.github.io/', 'https://hyeokjaekwon26.github.io/ko.html']
+        if include_cv:
+            targets.append('https://hyeokjaekwon26.github.io/cv.html')
+        new_sm = sm_src
+        for loc in targets:
+            new_sm = re.sub(
+                r'(<loc>' + re.escape(loc) + r'</loc>(?:(?!<url>).)*?<lastmod>)\d{4}-\d{2}-\d{2}(</lastmod>)',
+                rf'\g<1>{date_str}\g<2>',
+                new_sm,
+                count=1,
+                flags=re.DOTALL,
+            )
+        if new_sm != sm_src:
+            with open(SITEMAP_FILE, 'w', encoding='utf-8') as f:
+                f.write(new_sm)
+            print(f"Updated sitemap.xml lastmod to {date_str}.")
+
+def sync_github_project_versions():
+    """Sync GitHub release versions across index.html, script.js, ko.html, and llms.txt."""
+    print("Fetching latest GitHub release versions...")
+    fetched = {}
+    for proj in GITHUB_PROJECTS:
+        ver = _fetch_latest_github_version(proj)
+        if ver:
+            fetched[proj["repo"]] = ver
+            _LATEST_PROJECT_VERSIONS[proj["repo"]] = ver
+            print(f"  - {proj['repo']}: {_format_display_version(proj, ver)}")
+
+    if not fetched:
+        print("[GitHub] No release versions fetched. Keeping existing versions.")
+        return False
+
+    versions_changed = False
+
+    if os.path.exists(INDEX_HTML_FILE):
+        with open(INDEX_HTML_FILE, 'r', encoding='utf-8') as f:
+            idx_src = f.read()
+        new_idx = idx_src
+        for proj in GITHUB_PROJECTS:
+            repo = proj["repo"]
+            if repo not in fetched or not proj["jsonld_name"]:
+                continue
+            ver = fetched[repo]
+            disp = _format_display_version(proj, ver)
+            new_idx = re.sub(
+                r'("@type"\s*:\s*"SoftwareApplication"\s*,\s*"name"\s*:\s*"'
+                + re.escape(proj["jsonld_name"])
+                + r'"[^{}]*?"softwareVersion"\s*:\s*")([^"]+)(")',
+                rf'\g<1>{ver}\g<3>',
+                new_idx,
+                flags=re.DOTALL,
+            )
+            new_idx = re.sub(
+                r'(<span class="project-badge project-badge-version">)([^<]+)(</span>\s*</div>\s*<a href="https://github\.com/'
+                + re.escape(GITHUB_OWNER) + r'/' + re.escape(repo) + r'")',
+                rf'\g<1>{disp}\g<3>',
+                new_idx,
+            )
+        if new_idx != idx_src:
+            with open(INDEX_HTML_FILE, 'w', encoding='utf-8') as f:
+                f.write(new_idx)
+            versions_changed = True
+            print("Successfully updated project versions in index.html.")
+
+    if os.path.exists(SCRIPT_JS_FILE):
+        with open(SCRIPT_JS_FILE, 'r', encoding='utf-8') as f:
+            js_src = f.read()
+        new_js = js_src
+        for proj in GITHUB_PROJECTS:
+            repo = proj["repo"]
+            if repo not in fetched:
+                continue
+            disp = _format_display_version(proj, fetched[repo])
+            new_js = re.sub(
+                r'(<strong class="cli-success">\d+\.\s*'
+                + re.escape(proj["cli_label"])
+                + r'</strong>\s*\[)([^\]]+)(\])',
+                rf'\g<1>{disp}\g<3>',
+                new_js,
+            )
+        if new_js != js_src:
+            with open(SCRIPT_JS_FILE, 'w', encoding='utf-8') as f:
+                f.write(new_js)
+            versions_changed = True
+            print("Successfully updated CLI project versions in script.js.")
+
+    if os.path.exists(LLMS_TXT_FILE):
+        with open(LLMS_TXT_FILE, 'r', encoding='utf-8') as f:
+            llms_src = f.read()
+        for proj in GITHUB_PROJECTS:
+            repo = proj["repo"]
+            if repo not in fetched:
+                continue
+            disp = _format_display_version(proj, fetched[repo])
+            if f"https://github.com/{GITHUB_OWNER}/{repo})" in llms_src and f", {disp}):" not in llms_src:
+                versions_changed = True
+
+    if versions_changed:
+        _bump_site_updated_dates()
+        update_llms_txt()
+        generate_ko_html()
+    else:
+        print("[GitHub] All project versions are already up to date.")
+
+    return versions_changed
+
 def update_llms_txt(pubs=None, reviewers=None):
     """Generate clean Markdown llms.txt summary for AI Search / GEO crawlers."""
     if pubs is None and os.path.exists(PUBLICATIONS_FILE):
@@ -821,6 +1046,12 @@ def update_llms_txt(pubs=None, reviewers=None):
             rev_lines.append(f"- [{j_title}]({j_url})")
         else:
             rev_lines.append(f"- {j_title}")
+
+    versions = _get_project_versions()
+    v_solarless = _format_display_version(GITHUB_PROJECTS[0], versions["Solarless-Navi"])
+    v_td2d = _format_display_version(GITHUB_PROJECTS[1], versions["My-Travel-Diary"])
+    v_td3d = _format_display_version(GITHUB_PROJECTS[2], versions["My-Travel-Diary-3D"])
+    v_maps = _format_display_version(GITHUB_PROJECTS[3], versions["My-Travel-Diary-Maps"])
 
     content = f"""# Hyeokjae Kwon, M.D., Ph.D. (권혁재)
 
@@ -870,10 +1101,10 @@ Ad-hoc Peer Reviewer for:
 {chr(10).join(rev_lines)}
 
 ## Open Source Projects
-- [SolarLess Navi](https://github.com/HyeokjaeKwon26/Solarless-Navi) (Android App, v1.3.50): Solar-aware smart navigation with 3D vector & tilted satellite views, driver eye-height & low-sun 2.5D occlusion, departure-time & sustained-glare comparison, opt-in live alternatives, parked update downloads & road-rule diagnostics
-- [My Travel Diary](https://github.com/HyeokjaeKwon26/My-Travel-Diary) (Android App, v3.4.0): Offline privacy-first travel diary & video studio with 5 seasonal illustrated map themes, offline Natural Earth labels, look-ahead camera paths & 60 fps MP4 export, full-frame photos, bundled exhibition scores, on-device AI photo curation, Travel Shelf, photo books (PDF), and HTML exhibitions
-- [My Travel Diary 3D](https://github.com/HyeokjaeKwon26/My-Travel-Diary-3D) (Android App, v3.4.0): Offline 3D globe & DEM terrain travel reconstructor with 5 seasonal illustrated themes anchored upright to terrain, offline Natural Earth labels, look-ahead camera paths with terrain blending & 60 fps MP4 export, full-frame photos, bundled exhibition scores, on-device AI photo curation, Travel Shelf, and photo books (PDF)
-- [My Travel Diary Maps](https://github.com/HyeokjaeKwon26/My-Travel-Diary-Maps) (Dataset, world-v1.0.0): Public versioned 10° regional land-cover packs (432 tiles at 120 cells/deg), Köppen–Geiger climate normals, and ETOPO 2022 elevation grids powering My Travel Diary 2D & 3D
+- [SolarLess Navi](https://github.com/HyeokjaeKwon26/Solarless-Navi) (Android App, {v_solarless}): Solar-aware smart navigation with 3D vector & tilted satellite views, driver eye-height & low-sun 2.5D occlusion, departure-time & sustained-glare comparison, opt-in live alternatives, parked update downloads & road-rule diagnostics
+- [My Travel Diary](https://github.com/HyeokjaeKwon26/My-Travel-Diary) (Android App, {v_td2d}): Offline privacy-first travel diary & video studio with 5 seasonal illustrated map themes, offline Natural Earth labels, look-ahead camera paths & 60 fps MP4 export, full-frame photos, bundled exhibition scores, on-device AI photo curation, Travel Shelf, photo books (PDF), and HTML exhibitions
+- [My Travel Diary 3D](https://github.com/HyeokjaeKwon26/My-Travel-Diary-3D) (Android App, {v_td3d}): Offline 3D globe & DEM terrain travel reconstructor with 5 seasonal illustrated themes anchored upright to terrain, offline Natural Earth labels, look-ahead camera paths with terrain blending & 60 fps MP4 export, full-frame photos, bundled exhibition scores, on-device AI photo curation, Travel Shelf, and photo books (PDF)
+- [My Travel Diary Maps](https://github.com/HyeokjaeKwon26/My-Travel-Diary-Maps) (Dataset, {v_maps}): Public versioned 10° regional land-cover packs (432 tiles at 120 cells/deg), Köppen–Geiger climate normals, and ETOPO 2022 elevation grids powering My Travel Diary 2D & 3D
 """
     with open(LLMS_TXT_FILE, 'w', encoding='utf-8') as f:
         f.write(content)
@@ -1156,16 +1387,30 @@ def sync_peer_reviews():
     return has_changes
 
 def main():
-    print("=== Starting ORCID Synchronization Pipeline ===")
+    parser = argparse.ArgumentParser(description="Sync ORCID publications/reviews and GitHub release versions.")
+    parser.add_argument("--versions-only", action="store_true", help="Only sync GitHub release versions without calling ORCID/CrossRef APIs.")
+    args = parser.parse_args()
+
+    print("=== Starting Synchronization Pipeline ===")
+    versions_changed = sync_github_project_versions()
+    if args.versions_only:
+        print("=== Version-Only Synchronization Completed ===")
+        return
+
     pubs_changed = sync_publications()
     reviews_changed = sync_peer_reviews()
 
     if pubs_changed or reviews_changed:
-        print("[Pipeline] Changes detected in publications or peer reviews. Recompiling official CV PDF...")
+        print("[Pipeline] Changes detected in publications or peer reviews. Bumping dates & recompiling official CV PDF...")
+        _bump_site_updated_dates(include_cv=True)
+        update_llms_txt()
+        generate_ko_html()
         recompile_cv_pdf()
+    elif versions_changed:
+        print("[Pipeline] Project version updates synced across index.html, ko.html, script.js, llms.txt, and sitemap.xml.")
     else:
-        print("[Pipeline] No new publications or peer reviews detected. Everything is up to date.")
-    print("=== ORCID Synchronization Pipeline Completed ===")
+        print("[Pipeline] No new publications, peer reviews, or GitHub release versions detected. Everything is up to date.")
+    print("=== Synchronization Pipeline Completed ===")
 
 if __name__ == '__main__':
     main()
