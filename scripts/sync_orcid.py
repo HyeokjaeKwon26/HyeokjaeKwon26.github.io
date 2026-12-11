@@ -281,6 +281,7 @@ KNOWN_PRIMARY_DOIS = {
     '10.3390/healthcare14172866',
     '10.3390/medicina62112054',
     '10.3390/jcm15229035',
+    '10.3390/healthcare14244325',
 }
 
 def check_direct_doi_corresponding(clean_doi):
@@ -644,6 +645,12 @@ def update_cv_html_publications(pubs):
         content = f.read()
     pattern = r'(<div class="cv-pub-list" id="cv-pub-list">)(.*?)(</div>\s*</section>)'
     new_content = re.sub(pattern, r'\g<1>\n' + pubs_html + r'\n      \g<3>', content, flags=re.DOTALL)
+    new_content = re.sub(
+        r'(<meta property="og:description" content="[^"]*?\b)\d+(\s+publications\b[^"]*">)',
+        rf'\g<1>{len(sorted_pubs)}\g<2>',
+        new_content,
+        count=1,
+    )
     with open(CV_HTML_FILE, 'w', encoding='utf-8') as f:
         f.write(new_content)
     print("Successfully updated cv.html publications list.")
@@ -1116,7 +1123,7 @@ Ad-hoc Peer Reviewer for:
 {chr(10).join(rev_lines)}
 
 ## Open Source Projects
-- [SolarLess Navi](https://github.com/HyeokjaeKwon26/Solarless-Navi) (Android App, {v_solarless}): Solar-aware smart navigation with 3D vector & tilted satellite views, driver eye-height & low-sun 2.5D occlusion, departure-time & sustained-glare comparison, opt-in live alternatives, parked update downloads & road-rule diagnostics
+- [SolarLess Navi](https://github.com/HyeokjaeKwon26/Solarless-Navi) (Android App, {v_solarless}): Solar-aware smart navigation with 3D vector & tilted satellite views, sheet-handle browsing & auto-departure, 2.5 m low-sun 2.5D occlusion & LiDAR validation, 8-stop waypoints, junction/dual-turn diagrams, personal ETA calibration, sustained-glare detour proposals, offline search cache & road-rule diagnostics
 - [My Travel Diary](https://github.com/HyeokjaeKwon26/My-Travel-Diary) (Android App, {v_td2d}): Offline privacy-first travel diary & video studio with 5 seasonal illustrated map themes, offline Natural Earth labels, look-ahead camera paths & 60 fps MP4 export, full-frame photos, bundled exhibition scores, on-device AI photo curation, Travel Shelf, photo books (PDF), and HTML exhibitions
 - [My Travel Diary 3D](https://github.com/HyeokjaeKwon26/My-Travel-Diary-3D) (Android App, {v_td3d}): Offline 3D globe & DEM terrain travel reconstructor with 5 seasonal illustrated themes anchored upright to terrain, offline Natural Earth labels, look-ahead camera paths with terrain blending & 60 fps MP4 export, full-frame photos, bundled exhibition scores, on-device AI photo curation, Travel Shelf, and photo books (PDF)
 - [My Travel Diary Maps](https://github.com/HyeokjaeKwon26/My-Travel-Diary-Maps) (Dataset, {v_maps}): Public versioned 10° regional land-cover packs (432 tiles at 120 cells/deg), Köppen–Geiger climate normals, and ETOPO 2022 elevation grids powering My Travel Diary 2D & 3D
