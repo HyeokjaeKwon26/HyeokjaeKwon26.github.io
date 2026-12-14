@@ -37,21 +37,24 @@ GITHUB_PROJECTS = [
         "jsonld_name": "SolarLess Navi",
         "cli_label": "SolarLess Navi",
         "mode": "semver",
-        "default_version": "1.3.50",
+        "tag_prefix": "app-v",
+        "default_version": "1.3.79",
     },
     {
         "repo": "My-Travel-Diary",
         "jsonld_name": "My Travel Diary",
         "cli_label": "My Travel Diary",
         "mode": "semver",
-        "default_version": "3.4.0",
+        "tag_prefix": "v",
+        "default_version": "4.0.0",
     },
     {
         "repo": "My-Travel-Diary-3D",
         "jsonld_name": "My Travel Diary 3D",
         "cli_label": "My Travel Diary 3D",
         "mode": "semver",
-        "default_version": "3.4.0",
+        "tag_prefix": "v",
+        "default_version": "4.0.0",
     },
     {
         "repo": "My-Travel-Diary-Maps",
@@ -881,10 +884,18 @@ def _get_project_versions():
 def _format_display_version(proj, version_value):
     return f"v{version_value}" if proj["mode"] == "semver" else version_value
 
+def _semver_sort_key(ver_str):
+    parts = [int(p) for p in re.findall(r'\d+', ver_str.split('-')[0].split('+')[0])]
+    while len(parts) < 3:
+        parts.append(0)
+    return tuple(parts[:4])
+
 def _fetch_latest_github_version(proj):
     """Fetch latest non-draft, non-prerelease GitHub release version for a tracked repo."""
     repo = proj["repo"]
-    url = f"https://api.github.com/repos/{GITHUB_OWNER}/{repo}/releases/latest"
+    tag_prefix = proj.get("tag_prefix")
+    endpoint = f"releases?per_page=30" if tag_prefix else "releases/latest"
+    url = f"https://api.github.com/repos/{GITHUB_OWNER}/{repo}/{endpoint}"
     headers = {
         "Accept": "application/vnd.github+json",
         "User-Agent": "HyeokjaeKwon26-Portfolio-Sync/1.0",
@@ -895,12 +906,30 @@ def _fetch_latest_github_version(proj):
     req = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
-            data = json.loads(resp.read().decode('utf-8'))
+            payload = json.loads(resp.read().decode('utf-8'))
     except Exception as e:
         print(f"[GitHub] Warning: failed to fetch latest release for {repo}: {e}")
         return None
 
-    tag = (data.get("tag_name") or "").strip()
+    if tag_prefix:
+        candidates = []
+        for rel in payload if isinstance(payload, list) else []:
+            if rel.get("draft") or rel.get("prerelease"):
+                continue
+            tag = (rel.get("tag_name") or "").strip()
+            if not tag.startswith(tag_prefix):
+                continue
+            m = re.match(r'^' + re.escape(tag_prefix) + r'(\d+\.\d+\.\d+(?:[-+.][0-9A-Za-z-]+)*)$', tag)
+            if m:
+                ver = m.group(1)
+                candidates.append((_semver_sort_key(ver), rel.get("published_at") or "", ver))
+        if not candidates:
+            print(f"[GitHub] Warning: no release matching '{tag_prefix}*' found in {repo}.")
+            return None
+        candidates.sort(key=lambda item: (item[0], item[1]), reverse=True)
+        return candidates[0][2]
+
+    tag = (payload.get("tag_name") or "").strip()
     if not tag:
         return None
     if proj["mode"] == "semver":
@@ -1123,9 +1152,9 @@ Ad-hoc Peer Reviewer for:
 {chr(10).join(rev_lines)}
 
 ## Open Source Projects
-- [SolarLess Navi](https://github.com/HyeokjaeKwon26/Solarless-Navi) (Android App, {v_solarless}): Solar-aware smart navigation with 3D vector & tilted satellite views, sheet-handle browsing & auto-departure, 2.5 m low-sun 2.5D occlusion & LiDAR validation, 8-stop waypoints, junction/dual-turn diagrams, personal ETA calibration, sustained-glare detour proposals, offline search cache & road-rule diagnostics
-- [My Travel Diary](https://github.com/HyeokjaeKwon26/My-Travel-Diary) (Android App, {v_td2d}): Offline privacy-first travel diary & video studio with 5 seasonal illustrated map themes, offline Natural Earth labels, look-ahead camera paths & 60 fps MP4 export, full-frame photos, bundled exhibition scores, on-device AI photo curation, Travel Shelf, photo books (PDF), and HTML exhibitions
-- [My Travel Diary 3D](https://github.com/HyeokjaeKwon26/My-Travel-Diary-3D) (Android App, {v_td3d}): Offline 3D globe & DEM terrain travel reconstructor with 5 seasonal illustrated themes anchored upright to terrain, offline Natural Earth labels, look-ahead camera paths with terrain blending & 60 fps MP4 export, full-frame photos, bundled exhibition scores, on-device AI photo curation, Travel Shelf, and photo books (PDF)
+- [SolarLess Navi](https://github.com/HyeokjaeKwon26/Solarless-Navi) (Android App, {v_solarless}): Solar-aware smart navigation with 3D vector & tilted satellite views, sheet-handle browsing & auto-departure, 2.5 m low-sun 2.5D occlusion with global Mapzen / USGS 3DEP terrain & Brookline LiDAR profiles, directional road-control & pre-turn glare alerts, pace-aware ETAs, 8-stop waypoints, offline search cache & opt-in verification ZIP export
+- [My Travel Diary](https://github.com/HyeokjaeKwon26/My-Travel-Diary) (Android App, {v_td2d}): Offline privacy-first travel diary & video studio with My Travel Map pins, photo-only import & Photo Taste curation, interactive Scene Editor with location-free sharing, Yearly Highlights (PDF & musical reels), 5 seasonal illustrated themes with shaded relief & ~240k offline place names, 60 fps MP4 export & Travel Shelf search
+- [My Travel Diary 3D](https://github.com/HyeokjaeKwon26/My-Travel-Diary-3D) (Android App, {v_td3d}): Offline 3D globe & DEM terrain travel reconstructor with My Travel Map globe pins, photo-only import & Photo Taste curation, Scene Editor with location-free sharing, Yearly Highlights, 5 seasonal illustrated themes with shaded relief & ~240k offline place names, 60 fps MP4 export & PDF photo books
 - [My Travel Diary Maps](https://github.com/HyeokjaeKwon26/My-Travel-Diary-Maps) (Dataset, {v_maps}): Public versioned 10° regional land-cover packs (432 tiles at 120 cells/deg), Köppen–Geiger climate normals, and ETOPO 2022 elevation grids powering My Travel Diary 2D & 3D
 """
     with open(LLMS_TXT_FILE, 'w', encoding='utf-8') as f:
