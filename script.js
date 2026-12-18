@@ -778,13 +778,13 @@ function executeCLICommand(cmd) {
           <div>  • GitHub: <a href="https://github.com/HyeokjaeKwon26/Solarless-Navi" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline;">https://github.com/HyeokjaeKwon26/Solarless-Navi</a></div>
         </div>
         <div style="margin-bottom:10px;">
-          <div>  <strong class="cli-success">2. My Travel Diary</strong> [v5.0.0] (오프라인 시네마틱 여행 다이어리) 🗺️🎬</div>
+          <div>  <strong class="cli-success">2. My Travel Diary</strong> [v7.0.0] (오프라인 시네마틱 여행 다이어리) 🗺️🎬</div>
           <div>  • Description: 100% offline travel diary & video studio with on-device landmark recognition & resumable library reanalysis, Place Stories & KO/EN/JA diary drafts, My Travel Map & Revisited Places comparisons, Photo Taste feedback, Scene Editor (with location-free sharing), Yearly Highlights, 5 seasonal themes & 60 fps MP4 export.</div>
           <div>  • Tech Stack: Android, Kotlin, Jetpack Compose, Material Design 3, MediaCodec (H.264/AAC MP4), Custom Vector Canvas, Natural Earth, Coil</div>
           <div>  • GitHub: <a href="https://github.com/HyeokjaeKwon26/My-Travel-Diary" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline;">https://github.com/HyeokjaeKwon26/My-Travel-Diary</a></div>
         </div>
         <div style="margin-bottom:10px;">
-          <div>  <strong class="cli-success">3. My Travel Diary 3D</strong> [v5.0.0] (오프라인 3D 지구본 여행 다이어리) 🌐⛰️</div>
+          <div>  <strong class="cli-success">3. My Travel Diary 3D</strong> [v7.0.0] (오프라인 3D 지구본 여행 다이어리) 🌐⛰️</div>
           <div>  • Description: Offline 3D globe & USGS DEM terrain reconstructor with on-device landmark recognition & resumable library reanalysis, Place Stories & KO/EN/JA diary drafts, My Travel Map & Revisited Places comparisons, Photo Taste, Scene Editor (with location-free sharing), Yearly Highlights, 5 seasonal themes & 60 fps MP4 export.</div>
           <div>  • Tech Stack: Android, Kotlin, Jetpack Compose, OpenGL ES 2.0, Mapzen / USGS Elevation DEM, Natural Earth, MediaCodec (H.264/AAC MP4), Room</div>
           <div>  • GitHub: <a href="https://github.com/HyeokjaeKwon26/My-Travel-Diary-3D" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline;">https://github.com/HyeokjaeKwon26/My-Travel-Diary-3D</a></div>
