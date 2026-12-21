@@ -772,19 +772,19 @@ function executeCLICommand(cmd) {
       responseHTML = `
         <div class="cli-highlight">Personal & Open Source Projects:</div>
         <div style="margin-bottom:10px;">
-          <div>  <strong class="cli-success">1. SolarLess Navi</strong> [v1.3.109] (태양광 및 눈부심·그늘 분석 스마트 내비게이션) ☀️🕶️</div>
+          <div>  <strong class="cli-success">1. SolarLess Navi</strong> [v1.3.112] (태양광 및 눈부심·그늘 분석 스마트 내비게이션) ☀️🕶️</div>
           <div>  • Description: Solar-aware smart navigation with 3D vector & tilted satellite views (PiP route mode, thermal fallback & auto-departure), 2.5D/canopy shading (shade-ma-v1) & driver-seat window exposure estimates, adjustable glare slider (0–100), 36 municipal speed-bump datasets, voice-switched cyan detours & junction-queue urban ETAs.</div>
           <div>  • Tech Stack: TypeScript, Capacitor 6.2 (Android), MapLibre GL, NREL SPA, Bird Solar Model, Open-Meteo, 2.5D OSM/DEM Terrain, OSRM</div>
           <div>  • GitHub: <a href="https://github.com/HyeokjaeKwon26/Solarless-Navi" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline;">https://github.com/HyeokjaeKwon26/Solarless-Navi</a></div>
         </div>
         <div style="margin-bottom:10px;">
-          <div>  <strong class="cli-success">2. My Travel Diary</strong> [v11.0.0] (오프라인 시네마틱 여행 다이어리) 🗺️🎬</div>
+          <div>  <strong class="cli-success">2. My Travel Diary</strong> [v12.0.1] (오프라인 시네마틱 여행 다이어리) 🗺️🎬</div>
           <div>  • Description: 100% offline travel diary & video studio with on-device landmark recognition & resumable library reanalysis, Place Stories & KO/EN/JA diary drafts, My Travel Map & Revisited Places comparisons, Photo Taste feedback, Scene Editor (with location-free sharing), Yearly Highlights, 5 seasonal themes & 60 fps MP4 export.</div>
           <div>  • Tech Stack: Android, Kotlin, Jetpack Compose, Material Design 3, MediaCodec (H.264/AAC MP4), Custom Vector Canvas, Natural Earth, Coil</div>
           <div>  • GitHub: <a href="https://github.com/HyeokjaeKwon26/My-Travel-Diary" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline;">https://github.com/HyeokjaeKwon26/My-Travel-Diary</a></div>
         </div>
         <div style="margin-bottom:10px;">
-          <div>  <strong class="cli-success">3. My Travel Diary 3D</strong> [v11.0.0] (오프라인 3D 지구본 여행 다이어리) 🌐⛰️</div>
+          <div>  <strong class="cli-success">3. My Travel Diary 3D</strong> [v12.0.1] (오프라인 3D 지구본 여행 다이어리) 🌐⛰️</div>
           <div>  • Description: Offline 3D globe & USGS DEM terrain reconstructor with on-device landmark recognition & resumable library reanalysis, Place Stories & KO/EN/JA diary drafts, My Travel Map & Revisited Places comparisons, Photo Taste, Scene Editor (with location-free sharing), Yearly Highlights, 5 seasonal themes & 60 fps MP4 export.</div>
           <div>  • Tech Stack: Android, Kotlin, Jetpack Compose, OpenGL ES 2.0, Mapzen / USGS Elevation DEM, Natural Earth, MediaCodec (H.264/AAC MP4), Room</div>
           <div>  • GitHub: <a href="https://github.com/HyeokjaeKwon26/My-Travel-Diary-3D" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline;">https://github.com/HyeokjaeKwon26/My-Travel-Diary-3D</a></div>
