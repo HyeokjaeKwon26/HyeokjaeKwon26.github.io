@@ -233,9 +233,9 @@ def fetch_crossref_metadata(doi):
                 if fa:
                     formatted_authors.append(fa)
                     
-            volume = data.get('volume', '')
-            issue = data.get('issue', '')
-            page = data.get('page', '')
+            volume = (data.get('volume') or '').strip()
+            issue = (data.get('issue') or '').strip()
+            page = (data.get('page') or data.get('article-number') or '').strip()
             vol_str = ""
             if volume:
                 vol_str = volume
@@ -285,6 +285,7 @@ KNOWN_PRIMARY_DOIS = {
     '10.3390/medicina62112054',
     '10.3390/jcm15229035',
     '10.3390/healthcare14244325',
+    '10.1177/10556656261518329',
 }
 
 def check_direct_doi_corresponding(clean_doi):
@@ -1303,16 +1304,19 @@ def sync_publications():
         with open(PUBLICATIONS_FILE, 'r', encoding='utf-8') as f:
             existing = json.load(f)
 
+    has_changes = False
     print("Refreshing live volume, issue, and authorship categories via CrossRef/OpenAlex APIs...")
     for p in existing:
         doi = p.get('doi', '')
         if doi:
             crossref = fetch_crossref_metadata(doi)
             if crossref:
-                if crossref.get('volume'):
+                if crossref.get('volume') and crossref['volume'] != p.get('volume'):
                     p['volume'] = crossref['volume']
-                if crossref.get('year'):
+                    has_changes = True
+                if crossref.get('year') and crossref['year'] != p.get('year'):
                     p['year'] = crossref['year']
+                    has_changes = True
             current_cat = p.get('category', 'coauthor')
             if current_cat == 'primary':
                 # Preserve confirmed primary authorship
@@ -1367,7 +1371,7 @@ def sync_publications():
                 has_changes = True
                 print(f"[Correction Attached] Linked {cw_title} to {matched_pub.get('title')}")
 
-    has_changes = len(new_items) > 0
+    has_changes = has_changes or (len(new_items) > 0)
 
     combined = new_items + existing
     for i, p in enumerate(combined):
