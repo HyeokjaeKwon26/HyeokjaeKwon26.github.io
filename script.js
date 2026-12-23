@@ -772,7 +772,7 @@ function executeCLICommand(cmd) {
       responseHTML = `
         <div class="cli-highlight">Personal & Open Source Projects:</div>
         <div style="margin-bottom:10px;">
-          <div>  <strong class="cli-success">1. SolarLess Navi</strong> [v1.3.112] (태양광 및 눈부심·그늘 분석 스마트 내비게이션) ☀️🕶️</div>
+          <div>  <strong class="cli-success">1. SolarLess Navi</strong> [v1.3.113] (태양광 및 눈부심·그늘 분석 스마트 내비게이션) ☀️🕶️</div>
           <div>  • Description: Solar-aware smart navigation with 3D vector & tilted satellite views (PiP route mode & thermal fallback), on-device corridor road auto-saving & offline routing, 2.5D/300 m horizon shading across 26 regional LiDAR/canopy datasets (shade-world-v1, shade-horizon-v1) & seat exposure estimates, 36 municipal speed-bump datasets, voice-switched cyan detours & signal-queue urban ETAs.</div>
           <div>  • Tech Stack: TypeScript, Capacitor 6.2 (Android), MapLibre GL, NREL SPA, Bird Solar Model, Open-Meteo, 2.5D OSM/DEM Terrain, OSRM</div>
           <div>  • GitHub: <a href="https://github.com/HyeokjaeKwon26/Solarless-Navi" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline;">https://github.com/HyeokjaeKwon26/Solarless-Navi</a></div>
