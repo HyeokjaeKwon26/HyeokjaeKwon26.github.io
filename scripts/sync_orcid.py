@@ -288,6 +288,21 @@ KNOWN_PRIMARY_DOIS = {
     '10.1177/10556656261518329',
 }
 
+PUBLIC_CORRESPONDING_EMAILS = [
+    'kwon.hyeokjae@cnuh.co.kr',
+    'kwon.hyeokjae@cnu.ac.kr',
+]
+
+def get_corresponding_emails():
+    """Return lowercase corresponding-author email patterns (public + optional secret env)."""
+    emails = list(PUBLIC_CORRESPONDING_EMAILS)
+    extra = os.environ.get('CORRESPONDING_EMAILS', '')
+    for item in extra.split(','):
+        addr = item.strip().lower()
+        if addr and addr not in emails:
+            emails.append(addr)
+    return emails
+
 def check_direct_doi_corresponding(clean_doi):
     """
     Directly accesses the article landing page via DOI to search for
@@ -306,14 +321,14 @@ def check_direct_doi_corresponding(clean_doi):
             if resp.status == 200:
                 html = resp.read().decode('utf-8', errors='ignore')
                 
-                # 1. Search for Dr. Kwon's emails in mailto: links
+                # 1. Search for Dr. Kwon's emails in mailto: links (never log matched address verbatim)
                 mailtos = re.findall(r'mailto:([a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+)', html, re.IGNORECASE)
-                kwon_emails = ['kwon.hyeokjae@cnuh.co.kr', 'kwon.hyeokjae@cnu.ac.kr', 'hyeokjaekwon@']
+                kwon_emails = get_corresponding_emails()
                 for m in mailtos:
-                    for ke in kwon_emails:
-                        if ke in m.lower():
-                            print(f"[DOI Direct] Verified corresponding author email '{m}' on landing page for {clean_doi}!")
-                            return True
+                    m_low = m.lower()
+                    if any(ke in m_low for ke in kwon_emails):
+                        print(f"[DOI Direct] Verified corresponding author email on landing page for {clean_doi}!")
+                        return True
                             
                 # 2. Search for correspondence author name specifically
                 clean_text = re.sub(r'<[^>]+>', ' ', html)
@@ -360,7 +375,8 @@ def check_europepmc_corresponding(clean_doi):
                         if a.get('isCorresponding') in ('Y', 'true', True):
                             print(f"[EuropePMC] Verified Corresponding authorship for {clean_doi}!")
                             return True
-                        if 'kwon.hyeokjae@cnuh.co.kr' in a.get('affiliation', '').lower():
+                        aff_low = a.get('affiliation', '').lower()
+                        if any(ke in aff_low for ke in get_corresponding_emails()):
                             print(f"[EuropePMC] Verified Corresponding email affiliation for {clean_doi}!")
                             return True
     except Exception:
@@ -380,7 +396,8 @@ def check_pubmed_corresponding(clean_doi):
                 req_xml = urllib.request.Request(efetch_url, headers={'User-Agent': 'AcademicWeb/1.0 (mailto:kwon.hyeokjae@cnuh.co.kr)'})
                 with urllib.request.urlopen(req_xml, timeout=5) as res_xml:
                     xml_text = res_xml.read().decode('utf-8', errors='ignore')
-                    if 'kwon.hyeokjae@cnuh.co.kr' in xml_text.lower():
+                    xml_low = xml_text.lower()
+                    if any(ke in xml_low for ke in get_corresponding_emails()):
                         print(f"[PubMed] Verified Corresponding author email in PubMed XML for {clean_doi} (PMID {pmid})!")
                         return True
                     match = re.search(r'<Author[\s\S]*?<LastName>Kwon</LastName>[\s\S]*?</Author>', xml_text, re.IGNORECASE)

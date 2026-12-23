@@ -24,6 +24,7 @@ jobs:
       - name: Sync ORCID Publications, Peer Reviews & GitHub Release Versions
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CORRESPONDING_EMAILS: ${{ secrets.CORRESPONDING_EMAILS }}
         run: |
           python scripts/sync_orcid.py
 
