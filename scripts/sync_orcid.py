@@ -235,22 +235,26 @@ def fetch_crossref_metadata(doi):
                     
             volume = (data.get('volume') or '').strip()
             issue = (data.get('issue') or '').strip()
-            page = (data.get('page') or data.get('article-number') or '').strip()
+            raw_page = (data.get('page') or '').strip()
+            page_or_article = raw_page or (data.get('article-number') or '').strip()
             vol_str = ""
             if volume:
                 vol_str = volume
                 if issue:
                     vol_str += f"({issue})"
-                if page:
-                    vol_str += f":{page}"
+                if page_or_article:
+                    vol_str += f":{page_or_article}"
+            elif raw_page:
+                vol_str = f"pp. {raw_page}"
+            elif data.get('published-online') and data.get('type') != 'posted-content':
+                vol_str = "Online First"
                     
             date_parts = None
-            if 'published-print' in data and 'date-parts' in data['published-print']:
-                date_parts = data['published-print']['date-parts'][0]
-            elif 'published-online' in data and 'date-parts' in data['published-online']:
-                date_parts = data['published-online']['date-parts'][0]
-            elif 'created' in data and 'date-parts' in data['created']:
-                date_parts = data['created']['date-parts'][0]
+            for date_key in ('published-print', 'published-online', 'created'):
+                date_obj = data.get(date_key)
+                if isinstance(date_obj, dict) and date_obj.get('date-parts'):
+                    date_parts = date_obj['date-parts'][0]
+                    break
                 
             year_val = str(date_parts[0]) if date_parts and date_parts[0] else None
 
