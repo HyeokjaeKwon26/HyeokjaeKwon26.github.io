@@ -778,13 +778,13 @@ function executeCLICommand(cmd) {
           <div>  • GitHub: <a href="https://github.com/HyeokjaeKwon26/Solarless-Navi" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline;">https://github.com/HyeokjaeKwon26/Solarless-Navi</a></div>
         </div>
         <div style="margin-bottom:10px;">
-          <div>  <strong class="cli-success">2. My Travel Diary</strong> [v16.0.1] (오프라인 시네마틱 여행 다이어리) 🗺️🎬</div>
+          <div>  <strong class="cli-success">2. My Travel Diary</strong> [v17.0.0] (오프라인 시네마틱 여행 다이어리) 🗺️🎬</div>
           <div>  • Description: 100% offline travel diary & video studio with Natural Terrain/Satellite/Cinema & 5 seasonal styles, Route Refinement, Offline Prep, verified charging auto-backup, offline HTML photo books (route-segment masking for shared images), My Travel Map, resumable landmark recognition, Scene Editor suggested durations, Yearly Highlights, 60 fps MP4 export & multi-field search.</div>
           <div>  • Tech Stack: Android, Kotlin, Jetpack Compose, Material Design 3, MediaCodec (H.264/AAC MP4), Custom Vector Canvas, Natural Earth, Coil</div>
           <div>  • GitHub: <a href="https://github.com/HyeokjaeKwon26/My-Travel-Diary" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline;">https://github.com/HyeokjaeKwon26/My-Travel-Diary</a></div>
         </div>
         <div style="margin-bottom:10px;">
-          <div>  <strong class="cli-success">3. My Travel Diary 3D</strong> [v16.0.1] (오프라인 3D 지구본 여행 다이어리) 🌐⛰️</div>
+          <div>  <strong class="cli-success">3. My Travel Diary 3D</strong> [v17.0.0] (오프라인 3D 지구본 여행 다이어리) 🌐⛰️</div>
           <div>  • Description: Offline 3D globe & USGS DEM terrain reconstructor with Natural Terrain/Satellite/Cinema & 5 terrain-anchored seasonal styles, Route Refinement, Offline Prep, verified charging auto-backup, offline HTML photo books, My Travel Map, resumable landmark recognition, Scene Editor suggested durations, Yearly Highlights, 60 fps MP4 export & multi-field search.</div>
           <div>  • Tech Stack: Android, Kotlin, Jetpack Compose, OpenGL ES 2.0, Mapzen / USGS Elevation DEM, Natural Earth, MediaCodec (H.264/AAC MP4), Room</div>
           <div>  • GitHub: <a href="https://github.com/HyeokjaeKwon26/My-Travel-Diary-3D" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline;">https://github.com/HyeokjaeKwon26/My-Travel-Diary-3D</a></div>
