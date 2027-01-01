@@ -79,7 +79,7 @@ const TRANSLATIONS = {
     contact_phone: "Office Phone",
     contact_fax: "Fax",
     contact_orcid: "ORCID",
-    footer_copy: "© 2026 Hyeokjae Kwon, M.D., Ph.D. | College of Medicine, Chungnam National University & Chungnam National University Hospital · Harvard Medical School & Massachusetts General Hospital",
+    footer_copy: "© 2027 Hyeokjae Kwon, M.D., Ph.D. | College of Medicine, Chungnam National University & Chungnam National University Hospital · Harvard Medical School & Massachusetts General Hospital",
     toast_copy: "Citation copied to clipboard",
 
     // Specific Items
@@ -213,7 +213,7 @@ const TRANSLATIONS = {
     contact_phone: "연구실 전화",
     contact_fax: "팩스",
     contact_orcid: "ORCID",
-    footer_copy: "© 2026 권혁재 (Hyeokjae Kwon, M.D., Ph.D.) | 충남대학교 의과대학 & 충남대학교병원 · 하버드 의과대학 & 매사추세츠 종합병원",
+    footer_copy: "© 2027 권혁재 (Hyeokjae Kwon, M.D., Ph.D.) | 충남대학교 의과대학 & 충남대학교병원 · 하버드 의과대학 & 매사추세츠 종합병원",
     toast_copy: "인용문이 클립보드에 복사되었습니다",
 
     // Specific Items
