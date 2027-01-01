@@ -658,10 +658,11 @@ def update_cv_html_publications(pubs):
             c_doi_url = f"https://doi.org/{c_doi}" if c_doi else corr.get('url', '')
             corr_html = f' <span style="font-size:0.88em; color:#475569;">[Correction: {c_meta}. <a href="{c_doi_url}" target="_blank" rel="noopener">doi:{c_doi}</a>]</span>'
 
+        link_html = f' <a href="{url}" target="_blank" rel="noopener">{url}</a>' if url else ''
         item = f'''        <div class="cv-pub-item">
           <div class="cv-pub-authors"><span class="cv-pub-num">{idx+1}.</span> {authors_bold}.</div>
           <div class="cv-pub-title">{title}</div>
-          <div class="cv-pub-meta">{meta_str} <a href="{url}" target="_blank" rel="noopener">{url}</a>{corr_html}</div>
+          <div class="cv-pub-meta">{meta_str}{link_html}{corr_html}</div>
         </div>'''
         pub_items.append(item)
         
@@ -702,6 +703,10 @@ def update_index_html_publications(pubs):
         doi = p.get('doi', '').strip()
         url = f'https://doi.org/{doi}' if doi else p.get('url', '')
         meta_tail = f"{year}; {volume}." if volume else f"{year}."
+        links_html = (
+            f'\n            <a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener noreferrer" class="pub-link-btn">[DOI / Publisher Link]</a>\n          '
+            if url else ''
+        )
         chunks.append(
             f'''        <div class="pub-item">
           <div class="pub-header-row">
@@ -713,9 +718,7 @@ def update_index_html_publications(pubs):
           <div class="pub-meta-text">
             <strong>{journal}</strong>. {meta_tail}
           </div>
-          <div class="pub-links">
-            <a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener noreferrer" class="pub-link-btn">[DOI / Publisher Link]</a>
-          </div>
+          <div class="pub-links">{links_html}</div>
         </div>'''
         )
 
@@ -1109,7 +1112,10 @@ def update_llms_txt(pubs=None, reviewers=None):
         doi = p.get('doi', '').strip()
         url = f"https://doi.org/{doi}" if doi else p.get('url', '').strip()
         cite_meta = f"{journal}. {year}" + (f"; {vol}" if vol else "")
-        pub_lines.append(f"{idx}. **[{role}]** {title} — {authors}. *{cite_meta}*. {url}")
+        line = f"{idx}. **[{role}]** {title} — {authors}. *{cite_meta}*."
+        if url:
+            line += f" {url}"
+        pub_lines.append(line)
 
     rev_lines = []
     for r in sorted_revs:
@@ -1359,6 +1365,33 @@ def sync_publications():
     for ow in reversed(orcid_works):
         if is_correction_work(ow):
             corrections_found.append(ow)
+            continue
+        matched_no_doi = None
+        ow_title_norm = normalize_text(ow.get('title', ''))
+        ow_doi = (ow.get('doi') or '').strip()
+        if ow_doi and ow_title_norm:
+            for ex in existing:
+                if (ex.get('doi') or '').strip():
+                    continue
+                ex_title_norm = normalize_text(ex.get('title', ''))
+                if ex_title_norm and (ow_title_norm == ex_title_norm or difflib.SequenceMatcher(None, ow_title_norm, ex_title_norm).ratio() >= 0.75):
+                    matched_no_doi = ex
+                    break
+        if matched_no_doi is not None:
+            matched_no_doi['doi'] = ow_doi
+            matched_no_doi['url'] = ow.get('url') or f"https://doi.org/{ow_doi}"
+            if ow.get('volume'):
+                matched_no_doi['volume'] = ow['volume']
+            if ow.get('year'):
+                matched_no_doi['year'] = ow['year']
+            if ow.get('journal'):
+                matched_no_doi['journal'] = ow['journal']
+            if ow.get('authors'):
+                matched_no_doi['authors'] = normalize_authors_string(ow['authors'])
+            if matched_no_doi.get('category') != 'primary' and ow.get('category') == 'primary':
+                matched_no_doi['category'] = 'primary'
+            has_changes = True
+            print(f"[Backfill] Linked newly published DOI {ow_doi} to existing In press entry: {matched_no_doi['title']}")
             continue
         if not is_duplicate(ow, existing) and not is_duplicate(ow, new_items):
             ow['id'] = len(existing) + len(new_items) + 1

@@ -1096,7 +1096,7 @@ function applyLanguage(lang) {
   // Update filter tabs
   const allTab = document.querySelector('.tab-btn[data-filter="all"]');
   if (allTab) {
-    const count = publications.length || 33;
+    const count = publications.length || 34;
     allTab.innerText = `${dict['tab_all']} (${count})`;
   }
 
@@ -1215,9 +1215,9 @@ function renderPublications() {
             </span>
           </div>` : ''}
         <div class="pub-links">
-          <a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="pub-link-btn">
+          ${pub.url ? `<a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="pub-link-btn">
             [DOI / Publisher Link]
-          </a>
+          </a>` : ''}
           <button class="pub-link-btn copy-btn" data-id="${pub.id}">
             [Copy Citation]
           </button>
@@ -1233,7 +1233,7 @@ function copyCitation(id) {
   const pub = publications.find(p => p.id == id);
   if (!pub) return;
 
-  const citation = `${pub.authors}. ${pub.title}. ${pub.journal}. ${pub.year};${pub.volume}. https://doi.org/${pub.doi}`;
+  const citation = `${pub.authors}. ${pub.title}. ${pub.journal}. ${pub.year};${pub.volume}.${pub.doi ? ' https://doi.org/' + pub.doi : ''}`;
   
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(citation).then(() => {
